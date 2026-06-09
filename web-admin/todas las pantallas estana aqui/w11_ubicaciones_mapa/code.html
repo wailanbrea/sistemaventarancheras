@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SalesManager - Ubicaciones</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-lowest": "#ffffff",
+                    "on-error": "#ffffff",
+                    "on-tertiary-fixed": "#001f27",
+                    "on-secondary-fixed-variant": "#394764",
+                    "inverse-surface": "#2b313b",
+                    "primary-fixed": "#d4e3ff",
+                    "on-primary": "#ffffff",
+                    "on-primary-container": "#bfd7ff",
+                    "tertiary-container": "#00657b",
+                    "on-surface-variant": "#414751",
+                    "inverse-on-surface": "#ecf0ff",
+                    "secondary-container": "#ccdafe",
+                    "primary": "#004583",
+                    "on-error-container": "#93000a",
+                    "secondary": "#505e7d",
+                    "surface-tint": "#065fae",
+                    "surface-container-highest": "#dde2f1",
+                    "on-tertiary": "#ffffff",
+                    "surface-bright": "#f9f9ff",
+                    "surface-dim": "#d5dae8",
+                    "inverse-primary": "#a6c8ff",
+                    "error-container": "#ffdad6",
+                    "surface-container-low": "#f0f3ff",
+                    "surface-variant": "#dde2f1",
+                    "tertiary": "#004c5c",
+                    "surface-container": "#e9eefc",
+                    "on-background": "#161c26",
+                    "on-tertiary-fixed-variant": "#004e5f",
+                    "tertiary-fixed-dim": "#86d1ea",
+                    "error": "#ba1a1a",
+                    "on-secondary-container": "#515f7e",
+                    "background": "#f9f9ff",
+                    "surface": "#f9f9ff",
+                    "primary-container": "#005dac",
+                    "tertiary-fixed": "#b3ebff",
+                    "on-primary-fixed-variant": "#004786",
+                    "on-secondary-fixed": "#0b1b36",
+                    "secondary-fixed-dim": "#b8c6ea",
+                    "on-tertiary-container": "#95e0f9",
+                    "outline": "#727783",
+                    "surface-container-high": "#e3e8f6",
+                    "outline-variant": "#c1c6d3",
+                    "on-secondary": "#ffffff",
+                    "on-surface": "#161c26",
+                    "on-primary-fixed": "#001c3a",
+                    "primary-fixed-dim": "#a6c8ff",
+                    "secondary-fixed": "#d8e2ff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "base": "8px",
+                    "gutter": "12px",
+                    "edge_margin": "16px",
+                    "touch_target_min": "48px",
+                    "card_padding": "16px"
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        .map-container { height: calc(100vh - 64px); }
+    </style>
+</head>
+<body class="bg-background text-on-background overflow-hidden">
+<!-- SideNavBar Anchor -->
+<aside class="fixed left-0 top-0 h-screen w-64 border-r border-slate-200 bg-white dark:bg-slate-900 flex flex-col py-6 z-50">
+<div class="px-6 mb-8">
+<h1 class="text-xl font-bold text-[#005DAC] tracking-tight">Sales Platform</h1>
+<p class="text-[12px] text-slate-500 uppercase tracking-widest font-semibold mt-1">Administración Central</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="text-slate-600 dark:text-slate-400 flex items-center gap-3 px-4 py-3 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors cursor-pointer active:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-sans text-[14px] leading-relaxed">Inicio</span>
+</a>
+<a class="bg-blue-50 dark:bg-blue-900/20 text-[#005DAC] dark:text-blue-300 font-semibold border-r-4 border-[#005DAC] rounded-r-none flex items-center gap-3 px-4 py-3 cursor-pointer active:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-sans text-[14px] leading-relaxed">Ventas</span>
+</a>
+<a class="text-slate-600 dark:text-slate-400 flex items-center gap-3 px-4 py-3 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors cursor-pointer active:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span class="font-sans text-[14px] leading-relaxed">Clientes</span>
+</a>
+<a class="text-slate-600 dark:text-slate-400 flex items-center gap-3 px-4 py-3 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors cursor-pointer active:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-sans text-[14px] leading-relaxed">Inventario</span>
+</a>
+<a class="text-slate-600 dark:text-slate-400 flex items-center gap-3 px-4 py-3 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors cursor-pointer active:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-sans text-[14px] leading-relaxed">Configuración</span>
+</a>
+</nav>
+<div class="mt-auto px-4">
+<button class="w-full py-3 px-4 bg-primary text-on-primary rounded-xl font-semibold flex items-center justify-center gap-2 shadow-lg active:scale-[0.98] transition-transform">
+<span class="material-symbols-outlined">add</span>
+                Nuevo Pedido
+            </button>
+<div class="mt-4 border-t border-slate-100 pt-4">
+<a class="text-slate-600 flex items-center gap-3 px-4 py-3 hover:bg-slate-50 transition-colors" href="#">
+<span class="material-symbols-outlined">help_outline</span>
+<span class="font-sans text-[14px]">Ayuda</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-64 flex flex-col min-h-screen">
+<!-- TopNavBar Anchor -->
+<header class="fixed top-0 right-0 w-[calc(100%-256px)] h-16 z-40 border-b border-slate-200 bg-white/95 dark:bg-slate-900/95 backdrop-blur-sm flex items-center justify-between px-6 shadow-[0_2px_8px_rgba(0,0,0,0.04)]">
+<div class="flex items-center gap-4">
+<div class="relative">
+<span class="absolute inset-y-0 left-3 flex items-center text-slate-400">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</span>
+<input class="pl-10 pr-4 py-2 bg-slate-100 border-none rounded-full text-sm w-64 focus:ring-2 focus:ring-primary/20 focus:bg-white transition-all" placeholder="Buscar vendedor o ruta..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-1">
+<button class="p-2 text-slate-500 hover:bg-slate-50 rounded-full transition-all active:opacity-80">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-50 rounded-full transition-all active:opacity-80">
+<span class="material-symbols-outlined">sync</span>
+</button>
+</div>
+<div class="h-8 w-[1px] bg-slate-200 mx-2"></div>
+<div class="flex items-center gap-3 cursor-pointer hover:bg-slate-50 p-1 pr-3 rounded-full transition-all">
+<img alt="Avatar del Administrador" class="w-8 h-8 rounded-full border border-slate-200" data-alt="Professional profile portrait of a sales administrator in a clean modern office setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDCTYiuuw4tM0kouQQjtXKGTIPGu65mDomoWVfmE5gqFeNN48k3QGS9uJdGFSzXl8q_xj_5nZFlUC2FSIbSNFInz7v0oypaPG2ADMQwfzB46uiAcUR9OqYdZlmZh2gzwziB_Nh9DopNJfIKvEO1zZg9ve3tXDxfv5ccsDo9G69ZjzGhUdatIkt5YRUTJyHIRtdY_l6MDuT9X97mtMfJxlwGPaPtFVrTaBA4AIjA3hyx79OzpNbeu4IoaajtRlNZfKfYS7DBwved9jjF"/>
+<div class="flex flex-col">
+<span class="text-sm font-bold text-primary">SalesManager</span>
+<span class="text-[10px] text-slate-500 leading-none">Admin Online</span>
+</div>
+</div>
+</div>
+</header>
+<!-- Page Content: Map Interface -->
+<section class="mt-16 relative flex-1 flex overflow-hidden">
+<!-- Floating Map Surface -->
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover grayscale-[0.2] contrast-[0.9]" data-alt="High quality detailed city street map background with subtle tech overlays and clean cartography aesthetic" data-location="Madrid" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2khOFWgWXvIZLstOhJOuc63tN1_23hFKI_rmhcqCmGh5fXG5OKRLhnflB8J3V3iPLSPj5u5Na6OrKDhHYmLVfGtVxlzOLt9R-BjTaC9alja1MVu13SEy0OL7FXK_KHdmqw07kBd2K69TULdDsrE-mbPU0LVSofBOC2poDQfkgor4RMfMw0rfyVieuL9Y4EYkVURACuNcr8eWUMEbARRuwT61Yn_NiqBBIInOf8bjZGdkWgU3b1GqhpaZ_LKJ3Wx9EZ051nHpj8DL1"/>
+<!-- Mock Map Markers -->
+<div class="absolute top-[30%] left-[45%] group cursor-pointer">
+<div class="relative">
+<span class="material-symbols-outlined text-error text-[40px] drop-shadow-lg" data-weight="fill">location_on</span>
+<!-- Tooltip -->
+<div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-48 bg-white rounded-xl shadow-2xl p-4 border border-slate-100 hidden group-hover:block z-50">
+<div class="flex items-center gap-2 mb-2">
+<div class="w-2 h-2 rounded-full bg-error animate-pulse"></div>
+<span class="text-[10px] font-bold text-error uppercase">Detenido (30m)</span>
+</div>
+<h4 class="text-sm font-bold text-slate-900">Carlos Méndez</h4>
+<p class="text-xs text-slate-500 mt-1">Ruta: Noroeste - Sector A</p>
+<p class="text-[10px] text-slate-400 mt-2 flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">schedule</span>
+                                Último sync: 10:42 AM
+                            </p>
+</div>
+</div>
+</div>
+<div class="absolute top-[50%] left-[30%] group cursor-pointer">
+<div class="relative">
+<span class="material-symbols-outlined text-[#22C55E] text-[40px] drop-shadow-lg" data-weight="fill">location_on</span>
+<div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-48 bg-white rounded-xl shadow-2xl p-4 border border-slate-100 hidden group-hover:block z-50">
+<div class="flex items-center gap-2 mb-2">
+<div class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></div>
+<span class="text-[10px] font-bold text-green-600 uppercase">En Movimiento</span>
+</div>
+<h4 class="text-sm font-bold text-slate-900">Ana Martínez</h4>
+<p class="text-xs text-slate-500 mt-1">Ruta: Centro Histórico</p>
+<p class="text-[10px] text-slate-400 mt-2 flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">schedule</span>
+                                Último sync: 11:05 AM
+                            </p>
+</div>
+</div>
+</div>
+<div class="absolute top-[20%] left-[65%] group cursor-pointer">
+<span class="material-symbols-outlined text-primary text-[40px] drop-shadow-lg" data-weight="fill">location_on</span>
+</div>
+</div>
+<!-- Left Sidebar Overlay -->
+<div class="relative z-10 w-80 m-4 h-[calc(100%-32px)] bg-white/95 backdrop-blur-md rounded-2xl shadow-xl flex flex-col border border-white/50">
+<div class="p-5 border-b border-slate-100">
+<div class="flex items-center justify-between mb-4">
+<h2 class="text-lg font-bold text-slate-900">Fuerza de Ventas</h2>
+<span class="bg-blue-100 text-[#005DAC] text-[10px] px-2 py-1 rounded-full font-bold">12 ACTIVOS</span>
+</div>
+<div class="flex gap-2 mb-4 overflow-x-auto pb-1 no-scrollbar">
+<button class="px-3 py-1.5 bg-primary text-white rounded-full text-xs font-medium whitespace-nowrap">Todos</button>
+<button class="px-3 py-1.5 bg-slate-100 text-slate-600 rounded-full text-xs font-medium whitespace-nowrap hover:bg-slate-200">En Ruta</button>
+<button class="px-3 py-1.5 bg-slate-100 text-slate-600 rounded-full text-xs font-medium whitespace-nowrap hover:bg-slate-200">En Pausa</button>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto p-2 space-y-2">
+<!-- User Item 1 -->
+<div class="p-3 bg-white rounded-xl border border-transparent hover:border-slate-200 hover:shadow-sm cursor-pointer transition-all flex items-center gap-3">
+<div class="relative">
+<img class="w-10 h-10 rounded-full" data-alt="Portrait of a professional salesman in a white shirt, clear background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDsnNphk1RJ75khtG7peRpux59AC-yDsZD0nXLBX0Ndf4qdix-j1bkNOOg4pMJoPLp_WJxtLugbVPUWf6l-6KW2mcCUTPO-3tD3mj7_Ax9UNVRFIsCkLp2cYQFn8svYhBaNChMLBzx4o9Y-Ef5JXVGqQXUgNENRst7Pp14bwHe-e6T0V-zq7CcVEgKVSuCe-6fDPvGNXX88O-ixEsHbyLHX94wyzBNsNNL63lJoUp80vbYFA2rM6ja6acZEDDBHXciOyHnGP8dIEyWu"/>
+<div class="absolute -bottom-1 -right-1 w-3.5 h-3.5 bg-green-500 border-2 border-white rounded-full"></div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<p class="text-sm font-bold text-slate-900 truncate">Ana Martínez</p>
+<span class="text-[10px] text-slate-400">1m ago</span>
+</div>
+<p class="text-[11px] text-slate-500 truncate italic">Sector: Centro Histórico</p>
+</div>
+<button class="p-1.5 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">near_me</span>
+</button>
+</div>
+<!-- User Item 2 -->
+<div class="p-3 bg-white rounded-xl border border-transparent hover:border-slate-200 hover:shadow-sm cursor-pointer transition-all flex items-center gap-3">
+<div class="relative">
+<img class="w-10 h-10 rounded-full" data-alt="Portrait of a young salesman with professional attire, clean studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4-9A00SBK4eX_tnE8sPiNM21RJUSIstPykaaTyczqotxBy9NWZM5Ylkwv0lGicaQsdaFGUqoEuzfZ0sdKTAkXDokAmDcmhDoUcMjMgvjxhewae_NWP6DbZjPp4dLqb7IG9IqBxjMVBnpdNStHOWzKrDW9MfDk7bkMWKRjw3mafEnsRHZMsSjKSnZ-TumyHfYfMp_XJf5haeoQqHgZ-vDhAANITsr8PG8cH-kjuq8ObiYSZPeB-DdvvYyjde252OGxhD6jsqQSuib2"/>
+<div class="absolute -bottom-1 -right-1 w-3.5 h-3.5 bg-error border-2 border-white rounded-full"></div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<p class="text-sm font-bold text-slate-900 truncate">Carlos Méndez</p>
+<span class="text-[10px] text-slate-400">22m ago</span>
+</div>
+<p class="text-[11px] text-slate-500 truncate italic">Sector: Noroeste A</p>
+</div>
+<button class="p-1.5 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">near_me</span>
+</button>
+</div>
+<!-- User Item 3 -->
+<div class="p-3 bg-white rounded-xl border border-transparent hover:border-slate-200 hover:shadow-sm cursor-pointer transition-all flex items-center gap-3">
+<div class="relative">
+<img class="w-10 h-10 rounded-full" data-alt="Portrait of a female sales representative smiling, professional casual clothing" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQf1VBHrxUq5cHYq9UXGGLoR51mwoyOur0pnaAwQX_pBh_7IXKpkeeIhNgbeI3FzkdRQ9rU2k5hFO_8I8WCkXjnG8ld8kRvl3cyDuUjABu7X_iuRG3WN1fyRwWTPits48-4s5G1puSR1BV-JbKB_fY_YzHvRQBjg_zQJQ04CTSQAx_UbNyxZCbBel-dTKAT_Itrp0dGBNtzPauEJC0tYVPCCN0GaVZ5r0U3czVFmwVLt7wF6RQUAmNAMJsAMbGst2waJDsR8OI_ssP"/>
+<div class="absolute -bottom-1 -right-1 w-3.5 h-3.5 bg-green-500 border-2 border-white rounded-full"></div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<p class="text-sm font-bold text-slate-900 truncate">Lucía Torres</p>
+<span class="text-[10px] text-slate-400">Ahora</span>
+</div>
+<p class="text-[11px] text-slate-500 truncate italic">Sector: Sur Urbano</p>
+</div>
+<button class="p-1.5 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">near_me</span>
+</button>
+</div>
+<!-- User Item 4 -->
+<div class="p-3 bg-white rounded-xl border border-transparent hover:border-slate-200 hover:shadow-sm cursor-pointer transition-all flex items-center gap-3">
+<div class="relative">
+<img class="w-10 h-10 rounded-full" data-alt="Portrait of a senior salesman, executive look, soft warm lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBVf8R9M_SLnuuBrNR8fWeqOFRDPm5uce2BB1eubltuYgkvR2LW_dc8OdXDzRNCg_P5bGlor4hTnIBzuxxgziFjf32YYN6rx1fIW1jajvWDSj3ivLyAosxh0ztbqlniLJW-LWW7visiDCua8HwLk65X6-TLubRBpuO_Qfc32nFxMlHCl7kfh_mQVwkITS9vo54o26L0E6Cwd76RLCwx6rVEAks5FdoGNvY8yMKhqRmOKIDTdRCwMj3aT-dNkvv_wVnmW8Ju0IQAE9Pl"/>
+<div class="absolute -bottom-1 -right-1 w-3.5 h-3.5 bg-primary border-2 border-white rounded-full"></div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<p class="text-sm font-bold text-slate-900 truncate">Roberto Gómez</p>
+<span class="text-[10px] text-slate-400">5m ago</span>
+</div>
+<p class="text-[11px] text-slate-500 truncate italic">Sector: Parque Industrial</p>
+</div>
+<button class="p-1.5 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">near_me</span>
+</button>
+</div>
+</div>
+<div class="p-4 bg-slate-50 rounded-b-2xl border-t border-slate-100">
+<div class="flex items-center gap-3 text-xs text-slate-500">
+<span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-green-500"></span> Ruta</span>
+<span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-error"></span> Pausa</span>
+<span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-primary"></span> Sync</span>
+</div>
+</div>
+</div>
+<!-- Map Controls (Floating Right) -->
+<div class="absolute top-4 right-4 z-10 flex flex-col gap-2">
+<button class="w-10 h-10 bg-white rounded-lg shadow-lg flex items-center justify-center text-slate-600 hover:bg-slate-50 active:scale-95 transition-all">
+<span class="material-symbols-outlined">add</span>
+</button>
+<button class="w-10 h-10 bg-white rounded-lg shadow-lg flex items-center justify-center text-slate-600 hover:bg-slate-50 active:scale-95 transition-all">
+<span class="material-symbols-outlined">remove</span>
+</button>
+<div class="h-4"></div>
+<button class="w-10 h-10 bg-white rounded-lg shadow-lg flex items-center justify-center text-slate-600 hover:bg-slate-50 active:scale-95 transition-all">
+<span class="material-symbols-outlined">my_location</span>
+</button>
+<button class="w-10 h-10 bg-white rounded-lg shadow-lg flex items-center justify-center text-slate-600 hover:bg-slate-50 active:scale-95 transition-all">
+<span class="material-symbols-outlined">layers</span>
+</button>
+</div>
+<!-- Real-time Stats Overlay (Bottom) -->
+<div class="absolute bottom-6 left-1/2 -translate-x-1/2 z-10 flex gap-4 pointer-events-none">
+<div class="bg-white/80 backdrop-blur-md px-6 py-3 rounded-full shadow-lg border border-white/50 flex items-center gap-8 pointer-events-auto">
+<div class="flex flex-col">
+<span class="text-[10px] font-bold text-slate-400 uppercase tracking-tighter">Pedidos Hoy</span>
+<span class="text-lg font-black text-primary leading-none">124</span>
+</div>
+<div class="h-8 w-[1px] bg-slate-300"></div>
+<div class="flex flex-col">
+<span class="text-[10px] font-bold text-slate-400 uppercase tracking-tighter">Visitas Realizadas</span>
+<span class="text-lg font-black text-[#22C55E] leading-none">86%</span>
+</div>
+<div class="h-8 w-[1px] bg-slate-300"></div>
+<div class="flex flex-col">
+<span class="text-[10px] font-bold text-slate-400 uppercase tracking-tighter">Ventas (USD)</span>
+<span class="text-lg font-black text-slate-900 leading-none">$12.5k</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Contextual FAB (Only on relevant pages, enabled here for map quick action) -->
+<div class="fixed bottom-8 right-8 z-50">
+<button class="h-14 w-14 bg-primary text-white rounded-full shadow-2xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[28px]">broadcast_on_personal</span>
+</button>
+</div>
+</body></html>

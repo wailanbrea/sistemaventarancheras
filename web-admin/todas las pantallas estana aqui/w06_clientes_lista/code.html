@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed": "#0b1b36",
+                        "surface-bright": "#f9f9ff",
+                        "secondary": "#505e7d",
+                        "on-secondary-container": "#515f7e",
+                        "on-primary-fixed": "#001c3a",
+                        "tertiary-container": "#00657b",
+                        "on-error-container": "#93000a",
+                        "outline-variant": "#c1c6d3",
+                        "surface-container": "#e9eefc",
+                        "on-tertiary-container": "#95e0f9",
+                        "background": "#f9f9ff",
+                        "inverse-surface": "#2b313b",
+                        "primary-container": "#005dac",
+                        "secondary-fixed-dim": "#b8c6ea",
+                        "surface-dim": "#d5dae8",
+                        "surface-container-low": "#f0f3ff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-high": "#e3e8f6",
+                        "primary-fixed-dim": "#a6c8ff",
+                        "inverse-primary": "#a6c8ff",
+                        "on-tertiary-fixed": "#001f27",
+                        "tertiary": "#004c5c",
+                        "surface": "#f9f9ff",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed": "#d8e2ff",
+                        "on-primary-container": "#bfd7ff",
+                        "on-primary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-fixed-dim": "#86d1ea",
+                        "on-background": "#161c26",
+                        "surface-tint": "#065fae",
+                        "primary": "#004583",
+                        "on-error": "#ffffff",
+                        "surface-variant": "#dde2f1",
+                        "outline": "#727783",
+                        "surface-container-highest": "#dde2f1",
+                        "secondary-container": "#ccdafe",
+                        "on-surface-variant": "#414751",
+                        "on-surface": "#161c26",
+                        "on-primary-fixed-variant": "#004786",
+                        "error": "#ba1a1a",
+                        "inverse-on-surface": "#ecf0ff",
+                        "tertiary-fixed": "#b3ebff",
+                        "primary-fixed": "#d4e3ff",
+                        "on-tertiary-fixed-variant": "#004e5f",
+                        "on-secondary-fixed-variant": "#394764",
+                        "error-container": "#ffdad6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "title-md": ["Inter"],
+                        "title-lg": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "label-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "title-md": ["16px", {"lineHeight": "24px", "letterSpacing": "0.15px", "fontWeight": "500"}],
+                        "title-lg": ["22px", {"lineHeight": "28px", "letterSpacing": "0px", "fontWeight": "500"}],
+                        "display-lg": ["57px", {"lineHeight": "64px", "letterSpacing": "-0.25px", "fontWeight": "400"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.25px", "fontWeight": "400"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.5px", "fontWeight": "500"}],
+                        "headline-md": ["28px", {"lineHeight": "36px", "letterSpacing": "0px", "fontWeight": "600"}],
+                        "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.1px", "fontWeight": "500"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "0px", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "letterSpacing": "0.5px", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface">
+<!-- SideNavBar (Shared Component) -->
+<aside class="fixed inset-y-0 left-0 w-64 flex flex-col p-4 z-50 overflow-y-auto bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 shadow-lg dark:shadow-none hidden md:flex">
+<div class="flex flex-col gap-1 mb-8 px-2">
+<span class="text-lg font-black tracking-tight text-blue-700 dark:text-blue-500">SalesManager</span>
+<span class="text-xs font-medium uppercase tracking-wider text-outline">Administración</span>
+</div>
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-sans text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="shopping_cart">shopping_cart</span>
+<span class="font-sans text-sm font-medium">Pedidos</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-blue-50 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 rounded-lg font-semibold active:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span class="font-sans text-sm font-medium">Clientes</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="font-sans text-sm font-medium">CxC</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="location_on">location_on</span>
+<span class="font-sans text-sm font-medium">Ubicaciones</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="map">map</span>
+<span class="font-sans text-sm font-medium">Rutas</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="manage_accounts">manage_accounts</span>
+<span class="font-sans text-sm font-medium">Usuarios</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-sans text-sm font-medium">Ajustes</span>
+</a>
+</nav>
+</aside>
+<!-- TopNavBar (Shared Component) -->
+<header class="fixed top-0 right-0 left-0 md:left-64 h-16 flex items-center justify-between px-6 z-40 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline" data-icon="search">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-low border-none rounded-full text-sm focus:ring-2 focus:ring-primary" placeholder="Buscar clientes..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+<span class="material-symbols-outlined text-slate-600 dark:text-slate-400" data-icon="notifications">notifications</span>
+</button>
+<div class="flex items-center gap-3 pl-4 border-l border-slate-200 dark:border-slate-800">
+<div class="text-right hidden sm:block">
+<p class="text-xs font-bold text-on-surface">Admin User</p>
+<p class="text-[10px] text-outline">Super Administrador</p>
+</div>
+<span class="material-symbols-outlined text-blue-700 dark:text-blue-500 text-3xl" data-icon="account_circle">account_circle</span>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-24 pb-12 px-4 md:px-8 ml-0 md:ml-64 min-h-screen">
+<!-- Header Section -->
+<div class="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface mb-1">Directorio de Clientes</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Gestiona tu cartera de clientes, estados de cuenta y condiciones comerciales.</p>
+</div>
+<button class="flex items-center justify-center gap-2 px-6 py-3 bg-primary text-on-primary rounded-xl font-title-md text-title-md shadow-lg hover:shadow-xl transition-all active:scale-95">
+<span class="material-symbols-outlined" data-icon="person_add">person_add</span>
+                Nuevo Cliente
+            </button>
+</div>
+<!-- Dashboard Stats Overview (Bento Style) -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+<div class="bg-white p-6 rounded-2xl shadow-sm border border-outline-variant/30 flex items-center gap-4">
+<div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+</div>
+<div>
+<p class="text-label-md font-label-md text-outline">Total Clientes</p>
+<p class="text-headline-md font-headline-md">1,284</p>
+</div>
+</div>
+<div class="bg-white p-6 rounded-2xl shadow-sm border border-outline-variant/30 flex items-center gap-4">
+<div class="w-12 h-12 bg-green-50 rounded-xl flex items-center justify-center text-green-600">
+<span class="material-symbols-outlined" data-icon="verified">verified</span>
+</div>
+<div>
+<p class="text-label-md font-label-md text-outline">Al Día</p>
+<p class="text-headline-md font-headline-md">1,102</p>
+</div>
+</div>
+<div class="bg-white p-6 rounded-2xl shadow-sm border border-outline-variant/30 flex items-center gap-4">
+<div class="w-12 h-12 bg-red-50 rounded-xl flex items-center justify-center text-red-600">
+<span class="material-symbols-outlined" data-icon="warning">warning</span>
+</div>
+<div>
+<p class="text-label-md font-label-md text-outline">En Mora</p>
+<p class="text-headline-md font-headline-md">182</p>
+</div>
+</div>
+<div class="bg-white p-6 rounded-2xl shadow-sm border border-outline-variant/30 flex items-center gap-4">
+<div class="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center text-blue-600">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet">account_balance_wallet</span>
+</div>
+<div>
+<p class="text-label-md font-label-md text-outline">Cartera Total</p>
+<p class="text-headline-md font-headline-md">$2.4M</p>
+</div>
+</div>
+</div>
+<!-- Filters & Tools -->
+<div class="bg-white rounded-2xl shadow-sm border border-outline-variant/30 overflow-hidden mb-6">
+<div class="p-4 md:p-6 border-b border-outline-variant/20 flex flex-wrap items-center gap-4">
+<div class="flex items-center gap-2 bg-surface-container-low px-4 py-2 rounded-lg border border-outline-variant/40">
+<span class="material-symbols-outlined text-sm text-outline" data-icon="filter_list">filter_list</span>
+<select class="bg-transparent border-none text-body-md font-body-md text-on-surface focus:ring-0 p-0">
+<option>Tipo de Pago: Todos</option>
+<option>Contado</option>
+<option>Crédito</option>
+</select>
+</div>
+<div class="flex items-center gap-2 bg-surface-container-low px-4 py-2 rounded-lg border border-outline-variant/40">
+<span class="material-symbols-outlined text-sm text-outline" data-icon="credit_score">credit_score</span>
+<select class="bg-transparent border-none text-body-md font-body-md text-on-surface focus:ring-0 p-0">
+<option>Estado: Todos</option>
+<option>Al día</option>
+<option>En Mora</option>
+</select>
+</div>
+<div class="flex-1"></div>
+<div class="flex items-center gap-2">
+<button class="p-2 text-outline hover:bg-slate-50 rounded-lg border border-outline-variant/40">
+<span class="material-symbols-outlined" data-icon="download">download</span>
+</button>
+<button class="p-2 text-outline hover:bg-slate-50 rounded-lg border border-outline-variant/40">
+<span class="material-symbols-outlined" data-icon="print">print</span>
+</button>
+</div>
+</div>
+<!-- Client Table -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-lowest">
+<th class="px-6 py-4 font-label-lg text-label-lg text-outline border-b border-outline-variant/20">Nombre / Empresa</th>
+<th class="px-6 py-4 font-label-lg text-label-lg text-outline border-b border-outline-variant/20">Contacto</th>
+<th class="px-6 py-4 font-label-lg text-label-lg text-outline border-b border-outline-variant/20">Tipo Pago</th>
+<th class="px-6 py-4 font-label-lg text-label-lg text-outline border-b border-outline-variant/20">Balance</th>
+<th class="px-6 py-4 font-label-lg text-label-lg text-outline border-b border-outline-variant/20">Estado</th>
+<th class="px-6 py-4 font-label-lg text-label-lg text-outline border-b border-outline-variant/20 text-right">Acciones</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10">
+<!-- Row 1 -->
+<tr class="hover:bg-slate-50/50 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center text-on-primary-fixed font-bold">JD</div>
+<div>
+<p class="font-title-md text-title-md text-on-surface">Juan Delgado</p>
+<p class="text-xs text-outline">Distribuidora Central S.A.</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<p class="text-body-md font-body-md text-on-surface-variant">+54 11 4567-8901</p>
+<p class="text-xs text-outline">juan.delgado@example.com</p>
+</td>
+<td class="px-6 py-4">
+<span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-50 text-blue-700 border border-blue-200">Crédito (30d)</span>
+</td>
+<td class="px-6 py-4 font-title-md text-title-md text-on-surface">
+                                $1,450.00
+                            </td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-1.5 text-green-600">
+<span class="w-2 h-2 rounded-full bg-green-500"></span>
+<span class="text-xs font-semibold">Al día</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="px-4 py-1.5 border border-primary text-primary rounded-lg text-xs font-bold hover:bg-primary hover:text-on-primary transition-all">Ver Detalle</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-slate-50/50 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed font-bold">MR</div>
+<div>
+<p class="font-title-md text-title-md text-on-surface">Marta Rodríguez</p>
+<p class="text-xs text-outline">Comercial del Sur</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<p class="text-body-md font-body-md text-on-surface-variant">+54 11 9876-5432</p>
+<p class="text-xs text-outline">marta.rod@comercial.com</p>
+</td>
+<td class="px-6 py-4">
+<span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700 border border-slate-200">Contado</span>
+</td>
+<td class="px-6 py-4 font-title-md text-title-md text-on-surface">
+                                $0.00
+                            </td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-1.5 text-green-600">
+<span class="w-2 h-2 rounded-full bg-green-500"></span>
+<span class="text-xs font-semibold">Al día</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="px-4 py-1.5 border border-primary text-primary rounded-lg text-xs font-bold hover:bg-primary hover:text-on-primary transition-all">Ver Detalle</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-slate-50/50 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-error-container flex items-center justify-center text-on-error-container font-bold">LC</div>
+<div>
+<p class="font-title-md text-title-md text-on-surface">Lucas Castro</p>
+<p class="text-xs text-outline">Logística Express</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<p class="text-body-md font-body-md text-on-surface-variant">+54 11 2345-6789</p>
+<p class="text-xs text-outline">l.castro@logex.com</p>
+</td>
+<td class="px-6 py-4">
+<span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-50 text-blue-700 border border-blue-200">Crédito (15d)</span>
+</td>
+<td class="px-6 py-4 font-title-md text-title-md text-red-600">
+                                $8,290.50
+                            </td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-1.5 text-red-600">
+<span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+<span class="text-xs font-semibold">En Mora</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="px-4 py-1.5 border border-primary text-primary rounded-lg text-xs font-bold hover:bg-primary hover:text-on-primary transition-all">Ver Detalle</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-slate-50/50 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed font-bold">SM</div>
+<div>
+<p class="font-title-md text-title-md text-on-surface">Sofía Méndez</p>
+<p class="text-xs text-outline">Suministros Globales</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<p class="text-body-md font-body-md text-on-surface-variant">+54 11 5555-0101</p>
+<p class="text-xs text-outline">smendez@global.com</p>
+</td>
+<td class="px-6 py-4">
+<span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-50 text-blue-700 border border-blue-200">Crédito (60d)</span>
+</td>
+<td class="px-6 py-4 font-title-md text-title-md text-on-surface">
+                                $3,120.00
+                            </td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-1.5 text-green-600">
+<span class="w-2 h-2 rounded-full bg-green-500"></span>
+<span class="text-xs font-semibold">Al día</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="px-4 py-1.5 border border-primary text-primary rounded-lg text-xs font-bold hover:bg-primary hover:text-on-primary transition-all">Ver Detalle</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="p-4 md:p-6 bg-surface-container-lowest border-t border-outline-variant/20 flex flex-col sm:flex-row items-center justify-between gap-4">
+<p class="text-label-md font-label-md text-outline">Mostrando 1 a 10 de 1,284 clientes</p>
+<div class="flex items-center gap-2">
+<button class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-slate-100 text-outline">
+<span class="material-symbols-outlined" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg bg-primary text-on-primary text-xs font-bold shadow-sm">1</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-slate-100 text-xs font-bold text-outline">2</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-slate-100 text-xs font-bold text-outline">3</button>
+<span class="text-outline">...</span>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-slate-100 text-xs font-bold text-outline">128</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-slate-100 text-outline">
+<span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Featured / Top Clients (Asymmetric Layout/Bento Element) -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<div class="lg:col-span-2 bg-gradient-to-br from-primary to-blue-800 p-8 rounded-3xl text-on-primary flex flex-col md:flex-row items-center gap-8 relative overflow-hidden">
+<div class="relative z-10 space-y-4">
+<span class="px-3 py-1 bg-white/20 backdrop-blur-md rounded-full text-xs font-bold uppercase tracking-widest">Enfoque del Mes</span>
+<h2 class="font-headline-md text-headline-md leading-tight">Optimiza tu gestión de cobranza</h2>
+<p class="text-on-primary-container text-body-lg max-w-md">Hemos detectado un incremento del 12% en morosidad este periodo. Accede a las herramientas de seguimiento automatizado.</p>
+<button class="px-6 py-2.5 bg-white text-primary rounded-full font-bold text-sm shadow-xl hover:bg-primary-fixed hover:text-on-primary-fixed transition-all">Iniciar Reporte</button>
+</div>
+<div class="relative w-full md:w-48 h-48 flex-shrink-0">
+<img class="w-full h-full object-cover rounded-2xl shadow-2xl rotate-3 group-hover:rotate-0 transition-transform duration-500" data-alt="Modern business analytics dashboard showing professional growth and financial charts in high resolution 3D style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOP1hf1GAY8olDzD0DFqY9UDTRukOZaOk8H7vYuJ1IRg1S5XTPPsWe3dLLnXklpkNLbJW2lPakX4Z-mXDtcA1_CZSzu9JgIabHXC7WM2y47tS55o59yEWSNkgppo35tPkgVRzTekSbBFmM4BEDgHTm0nE3NoNa5D3OvKftjYnclEYsIUhJF7sU9ymeK62PpLRe_jwEbzgYHe5BzUVn6pLymAvfcN9iCUkp4Nuvs_ECgeUslUz7h6YS-NL5qEnkTa6PykueJGJ88KEQ"/>
+</div>
+</div>
+<div class="bg-surface-container-high p-8 rounded-3xl border border-outline-variant/30 flex flex-col justify-between">
+<div>
+<h3 class="font-title-lg text-title-lg mb-2">Próximas Visitas</h3>
+<p class="text-body-md text-outline mb-6">Programadas para hoy, 24 Mayo</p>
+<ul class="space-y-4">
+<li class="flex items-center gap-3">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<div>
+<p class="text-sm font-bold">Distribuidora Central</p>
+<p class="text-xs text-outline">09:30 AM - Auditoría</p>
+</div>
+</li>
+<li class="flex items-center gap-3">
+<span class="w-2 h-2 rounded-full bg-primary/40"></span>
+<div>
+<p class="text-sm font-bold">Logística Express</p>
+<p class="text-xs text-outline">11:15 AM - Cobro</p>
+</div>
+</li>
+</ul>
+</div>
+<button class="mt-8 text-primary text-sm font-bold flex items-center gap-2 hover:underline">
+                    Ver agenda completa
+                    <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+</main>
+<!-- Mobile Navigation (Bottom Bar) -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 h-16 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 flex items-center justify-around px-2 z-50">
+<button class="flex flex-col items-center justify-center gap-1 text-outline">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-[10px] font-medium">Inicio</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-1 text-blue-700">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span class="text-[10px] font-bold">Clientes</span>
+</button>
+<button class="w-12 h-12 -mt-10 bg-primary text-on-primary rounded-full shadow-lg flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-1 text-outline">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="text-[10px] font-medium">CxC</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-1 text-outline">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+<span class="text-[10px] font-medium">Más</span>
+</button>
+</nav>
+</body></html>

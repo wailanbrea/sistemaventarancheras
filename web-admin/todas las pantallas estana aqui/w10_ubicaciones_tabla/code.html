@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-lowest": "#ffffff",
+                        "on-error": "#ffffff",
+                        "on-tertiary-fixed": "#001f27",
+                        "on-secondary-fixed-variant": "#394764",
+                        "inverse-surface": "#2b313b",
+                        "primary-fixed": "#d4e3ff",
+                        "on-primary": "#ffffff",
+                        "on-primary-container": "#bfd7ff",
+                        "tertiary-container": "#00657b",
+                        "on-surface-variant": "#414751",
+                        "inverse-on-surface": "#ecf0ff",
+                        "secondary-container": "#ccdafe",
+                        "primary": "#004583",
+                        "on-error-container": "#93000a",
+                        "secondary": "#505e7d",
+                        "surface-tint": "#065fae",
+                        "surface-container-highest": "#dde2f1",
+                        "on-tertiary": "#ffffff",
+                        "surface-bright": "#f9f9ff",
+                        "surface-dim": "#d5dae8",
+                        "inverse-primary": "#a6c8ff",
+                        "error-container": "#ffdad6",
+                        "surface-container-low": "#f0f3ff",
+                        "surface-variant": "#dde2f1",
+                        "tertiary": "#004c5c",
+                        "surface-container": "#e9eefc",
+                        "on-background": "#161c26",
+                        "on-tertiary-fixed-variant": "#004e5f",
+                        "tertiary-fixed-dim": "#86d1ea",
+                        "error": "#ba1a1a",
+                        "on-secondary-container": "#515f7e",
+                        "background": "#f9f9ff",
+                        "surface": "#f9f9ff",
+                        "primary-container": "#005dac",
+                        "tertiary-fixed": "#b3ebff",
+                        "on-primary-fixed-variant": "#004786",
+                        "on-secondary-fixed": "#0b1b36",
+                        "secondary-fixed-dim": "#b8c6ea",
+                        "on-tertiary-container": "#95e0f9",
+                        "outline": "#727783",
+                        "surface-container-high": "#e3e8f6",
+                        "outline-variant": "#c1c6d3",
+                        "on-secondary": "#ffffff",
+                        "on-surface": "#161c26",
+                        "on-primary-fixed": "#001c3a",
+                        "primary-fixed-dim": "#a6c8ff",
+                        "secondary-fixed": "#d8e2ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "8px",
+                        "gutter": "12px",
+                        "edge_margin": "16px",
+                        "touch_target_min": "48px",
+                        "card_padding": "16px"
+                    },
+                    "fontFamily": {
+                        "sans": ["Inter", "sans-serif"],
+                        "title-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "title-md": ["Inter"],
+                        "label-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-md": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #f9f9ff;
+            color: #161c26;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-screen w-64 border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-col py-6 z-50">
+<div class="px-6 mb-8">
+<h1 class="text-xl font-bold text-[#005DAC] tracking-tight">Sales Platform</h1>
+<p class="text-[12px] text-slate-500 font-medium uppercase tracking-wider">Administración Central</p>
+</div>
+<nav class="flex-1 space-y-1">
+<div class="px-4 py-3 flex items-center gap-3 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors cursor-pointer active:translate-x-1 duration-200">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-sans text-[14px] leading-relaxed">Inicio</span>
+</div>
+<div class="px-4 py-3 flex items-center gap-3 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors cursor-pointer active:translate-x-1 duration-200">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="font-sans text-[14px] leading-relaxed">Ventas</span>
+</div>
+<div class="bg-blue-50 dark:bg-blue-900/20 text-[#005DAC] dark:text-blue-300 font-semibold border-r-4 border-[#005DAC] px-4 py-3 flex items-center gap-3 cursor-pointer">
+<span class="material-symbols-outlined" data-icon="explore">explore</span>
+<span class="font-sans text-[14px] leading-relaxed">Ubicaciones</span>
+</div>
+<div class="px-4 py-3 flex items-center gap-3 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors cursor-pointer active:translate-x-1 duration-200">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span class="font-sans text-[14px] leading-relaxed">Clientes</span>
+</div>
+<div class="px-4 py-3 flex items-center gap-3 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors cursor-pointer active:translate-x-1 duration-200">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="font-sans text-[14px] leading-relaxed">Inventario</span>
+</div>
+<div class="px-4 py-3 flex items-center gap-3 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors cursor-pointer active:translate-x-1 duration-200">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-sans text-[14px] leading-relaxed">Configuración</span>
+</div>
+</nav>
+<div class="px-6 mt-auto">
+<button class="w-full bg-[#005DAC] text-white py-3 rounded-xl font-bold flex items-center justify-center gap-2 shadow-lg shadow-blue-200 hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+                Nuevo Pedido
+            </button>
+<div class="mt-6 pt-6 border-t border-slate-100 flex items-center gap-3 text-slate-500 hover:text-[#005DAC] cursor-pointer transition-colors">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+<span class="font-sans text-[14px]">Ayuda</span>
+</div>
+</div>
+</aside>
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 w-[calc(100%-256px)] h-16 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-sm border-b border-slate-200 dark:border-slate-800 shadow-[0_2px_8px_rgba(0,0,0,0.04)] flex items-center justify-between px-6">
+<div class="flex items-center gap-4">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" data-icon="search">search</span>
+<input class="pl-10 pr-4 py-2 bg-slate-100 border-none rounded-lg text-sm w-64 focus:ring-2 focus:ring-[#005DAC]" placeholder="Buscar vendedor o ruta..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-500 hover:bg-slate-50 rounded-full transition-all">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-50 rounded-full transition-all">
+<span class="material-symbols-outlined" data-icon="sync">sync</span>
+</button>
+<div class="h-8 w-[1px] bg-slate-200 mx-2"></div>
+<div class="flex items-center gap-3 cursor-pointer">
+<div class="text-right">
+<p class="text-xs font-bold text-slate-900">Admin SalesManager</p>
+<p class="text-[10px] text-slate-500">Super Usuario</p>
+</div>
+<img alt="Avatar del Administrador" class="h-10 w-10 rounded-full border-2 border-white shadow-sm" data-alt="professional portrait of a middle aged man in a business suit with a friendly expression" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmBEswm7S0AWozhHggpBV_apTbUYLu75HcOYE26aBg1EQ0sd9j3yUUNRJoWaNlJdQtBByd7QSi1FZu12Q33sIV_GysGnlRB-ZS8RK31B6jUhQMNWSOrbDApsd1UASLSToK76ayk6nGy6BFii6MCgjJp52krJHgyajaI40jznSn7XpDS6THW2pDmZqKc7u8XnTQvBtLUGgZlgP6HYKLETtMQ26Emqz1290Ulobxw7sYeplgKgSSZZ9SgtvFwt3eqfxx3aXoxpa3yNOo"/>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="ml-64 pt-24 px-8 pb-12 min-h-screen bg-surface">
+<div class="max-w-7xl mx-auto">
+<!-- Header Section -->
+<div class="flex items-end justify-between mb-8">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-background">Monitoreo de Ubicaciones</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Seguimiento en tiempo real de la fuerza de ventas activa.</p>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 px-4 py-2.5 bg-white border border-outline-variant rounded-lg font-label-lg text-label-lg text-on-surface hover:bg-surface-container-low transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[20px]" data-icon="filter_list">filter_list</span>
+                        Filtros
+                    </button>
+<button class="flex items-center gap-2 px-4 py-2.5 bg-primary text-on-primary rounded-lg font-label-lg text-label-lg hover:opacity-90 transition-opacity shadow-md">
+<span class="material-symbols-outlined text-[20px]" data-icon="map">map</span>
+                        Vista de Mapa Global
+                    </button>
+</div>
+</div>
+<!-- Bento Grid Stats (Subtle) -->
+<div class="grid grid-cols-4 gap-6 mb-8">
+<div class="bg-white p-5 rounded-xl shadow-[0_2px_8px_rgba(0,0,0,0.04)] border border-slate-100">
+<div class="flex items-center justify-between mb-3">
+<span class="p-2 bg-blue-50 text-[#005DAC] rounded-lg material-symbols-outlined" data-icon="person_pin_circle">person_pin_circle</span>
+<span class="text-xs font-bold text-green-600 bg-green-50 px-2 py-1 rounded-full">+12%</span>
+</div>
+<p class="text-slate-500 text-xs font-medium">Vendedores Activos</p>
+<h3 class="text-2xl font-bold text-slate-900 mt-1">24 / 28</h3>
+</div>
+<div class="bg-white p-5 rounded-xl shadow-[0_2px_8px_rgba(0,0,0,0.04)] border border-slate-100">
+<div class="flex items-center justify-between mb-3">
+<span class="p-2 bg-amber-50 text-amber-600 rounded-lg material-symbols-outlined" data-icon="route">route</span>
+</div>
+<p class="text-slate-500 text-xs font-medium">Rutas en Curso</p>
+<h3 class="text-2xl font-bold text-slate-900 mt-1">18</h3>
+</div>
+<div class="bg-white p-5 rounded-xl shadow-[0_2px_8px_rgba(0,0,0,0.04)] border border-slate-100">
+<div class="flex items-center justify-between mb-3">
+<span class="p-2 bg-emerald-50 text-emerald-600 rounded-lg material-symbols-outlined" data-icon="check_circle">check_circle</span>
+</div>
+<p class="text-slate-500 text-xs font-medium">Visitas Completadas</p>
+<h3 class="text-2xl font-bold text-slate-900 mt-1">142</h3>
+</div>
+<div class="bg-white p-5 rounded-xl shadow-[0_2px_8px_rgba(0,0,0,0.04)] border border-slate-100">
+<div class="flex items-center justify-between mb-3">
+<span class="p-2 bg-red-50 text-red-600 rounded-lg material-symbols-outlined" data-icon="warning">warning</span>
+</div>
+<p class="text-slate-500 text-xs font-medium">Alertas de Desvío</p>
+<h3 class="text-2xl font-bold text-slate-900 mt-1">2</h3>
+</div>
+</div>
+<!-- Main Table Container -->
+<div class="bg-surface-container-lowest rounded-xl shadow-[0_2px_8px_rgba(0,0,0,0.04)] border border-outline-variant overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container border-b border-outline-variant">
+<th class="px-6 py-4 font-label-lg text-label-lg text-on-surface-variant">Vendedor</th>
+<th class="px-6 py-4 font-label-lg text-label-lg text-on-surface-variant">Última Ubicación</th>
+<th class="px-6 py-4 font-label-lg text-label-lg text-on-surface-variant">Actualización</th>
+<th class="px-6 py-4 font-label-lg text-label-lg text-on-surface-variant">Ruta Asignada</th>
+<th class="px-6 py-4 font-label-lg text-label-lg text-on-surface-variant">Estado</th>
+<th class="px-6 py-4 font-label-lg text-label-lg text-on-surface-variant text-right">Acciones</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<img alt="Avatar Vendedor" class="w-10 h-10 rounded-full" data-alt="portrait of a young hispanic man with glasses and a professional polo shirt smiling" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBEr7pdzCmqa3Q_yz01aEq0h96jCWYBKmBWMZgK56S2be1PTyuChm_h5CWmeENYsLOJ1ZSwle78vfJvhck64AhpcRs0IxuhCwUP2rw-mwv3dtjU0ovV_3PZSmHMQlEZgVXz-YFngKSk-MMjVAi1nvu1kvDQ3BvxLIQ11oPP0yqQex_tFnId1ccNL5Esq6cN574Ki3sMMgLT6TGdL7Prkcj2IrjcTlPD_-BEknD3YrJ3XBKxB_Z_EktLs6-7-lDSNUl0MhF4LsHacG8c"/>
+<div>
+<p class="font-title-md text-title-md text-on-surface">Carlos Mendoza</p>
+<p class="font-label-md text-label-md text-on-surface-variant">ID: #VM-2041</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="font-body-md text-body-md text-on-surface">Av. Reforma 450, CDMX</span>
+<span class="font-label-md text-label-md text-secondary tracking-tight">19.4326, -99.1332</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px] text-green-500" data-icon="schedule">schedule</span>
+<span class="font-body-md text-body-md">Hace 3 min</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="bg-surface-container-high px-3 py-1 rounded-full font-label-md text-label-md text-on-secondary-container">Ruta Norte - Sector A</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-green-500"></span>
+<span class="font-label-lg text-label-lg text-on-surface">En ruta</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="bg-[#005DAC]/10 text-[#005DAC] px-4 py-1.5 rounded-lg font-label-lg text-label-lg font-bold hover:bg-[#005DAC] hover:text-white transition-all">
+                                    Ver en Mapa
+                                </button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<img alt="Avatar Vendedor" class="w-10 h-10 rounded-full" data-alt="business headshot of a woman with long dark hair and a professional blazer" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBSzumL7D9PZ_GNHfpdQfsm1ZgVfZIampxGYwUJxsE_7EJLyHm8_V-iG8-dCrmlXlsvfHpa6nnW8VCMPtmAbdijyCzbMmdxJPt1CzGcuP3J-dwqeTzCJnR7SdoAOtMBPPWm5kIw13_rnOVAueLcAulYYwXkibG_-iZzrM05fpvlmAaOWtzqfNoyr-X-phIgVih0TG6CGSzydghJFqCsKuAMM8GXAUUMfhn2AAjdK8D9SqpO0xzdMRc7B5-EzIAm-c0k-ou9PcIvTSqa"/>
+<div>
+<p class="font-title-md text-title-md text-on-surface">Elena Rodriguez</p>
+<p class="font-label-md text-label-md text-on-surface-variant">ID: #VM-2045</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="font-body-md text-body-md text-on-surface">Calle 10 #45, Guadalajara</span>
+<span class="font-label-md text-label-md text-secondary tracking-tight">20.6597, -103.3496</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px] text-amber-500" data-icon="schedule">schedule</span>
+<span class="font-body-md text-body-md">Hace 12 min</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="bg-surface-container-high px-3 py-1 rounded-full font-label-md text-label-md text-on-secondary-container">Guadalajara Centro</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-amber-500"></span>
+<span class="font-label-lg text-label-lg text-on-surface">En parada</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="bg-[#005DAC]/10 text-[#005DAC] px-4 py-1.5 rounded-lg font-label-lg text-label-lg font-bold hover:bg-[#005DAC] hover:text-white transition-all">
+                                    Ver en Mapa
+                                </button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<img alt="Avatar Vendedor" class="w-10 h-10 rounded-full" data-alt="professional male portrait with a friendly smile wearing a light blue dress shirt" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBG_lTi8sGCTM6FrkmnZ5sq149twBK5ryCzr2o0W-eWttbJ_YGD58kUG0YCAERdndX_JZU0bECei9hlc5SU83In-R_cNtq9DagEghT9v7QhQToJOgS2uuJ67T5_xD7HmDRl7FON1C4fCUkMqiy51iLph7WhQyveDjslyo5-qIFd-LfaOheTwh05YmrB2hC9jcnVFWCHI__L2JhH6YKjwjvSaLopPwY7d0JlLWGykHB4uXx2ogp3le0OVAqrH6IzDg1PO6jkHgiQOo4W"/>
+<div>
+<p class="font-title-md text-title-md text-on-surface">Ricardo Soto</p>
+<p class="font-label-md text-label-md text-on-surface-variant">ID: #VM-2039</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-slate-400">
+<span class="font-body-md text-body-md italic">Ubicación no disponible</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px] text-slate-300" data-icon="schedule">schedule</span>
+<span class="font-body-md text-body-md">Hace 4 hrs</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="bg-surface-container-high px-3 py-1 rounded-full font-label-md text-label-md text-on-secondary-container">Zona Industrial</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-slate-400"></span>
+<span class="font-label-lg text-label-lg text-on-surface">Desconectado</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="bg-slate-100 text-slate-400 px-4 py-1.5 rounded-lg font-label-lg text-label-lg font-bold cursor-not-allowed">
+                                    Ver en Mapa
+                                </button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-[#005DAC] font-bold">SP</div>
+<div>
+<p class="font-title-md text-title-md text-on-surface">Sofia Paredes</p>
+<p class="font-label-md text-label-md text-on-surface-variant">ID: #VM-2050</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="font-body-md text-body-md text-on-surface">Plaza del Sol, Monterrey</span>
+<span class="font-label-md text-label-md text-secondary tracking-tight">25.6866, -100.3161</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px] text-green-500" data-icon="schedule">schedule</span>
+<span class="font-body-md text-body-md">Hace 1 min</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="bg-surface-container-high px-3 py-1 rounded-full font-label-md text-label-md text-on-secondary-container">Ruta Regia - B</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-green-500"></span>
+<span class="font-label-lg text-label-lg text-on-surface">En ruta</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="bg-[#005DAC]/10 text-[#005DAC] px-4 py-1.5 rounded-lg font-label-lg text-label-lg font-bold hover:bg-[#005DAC] hover:text-white transition-all">
+                                    Ver en Mapa
+                                </button>
+</td>
+</tr>
+</tbody>
+</table>
+<!-- Pagination/Footer -->
+<div class="px-6 py-4 flex items-center justify-between bg-surface-container-low border-t border-outline-variant">
+<p class="font-label-md text-label-md text-on-surface-variant">Mostrando 4 de 24 vendedores</p>
+<div class="flex gap-2">
+<button class="p-2 border border-outline-variant rounded-lg hover:bg-white transition-colors">
+<span class="material-symbols-outlined text-[20px]" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="px-4 py-2 border border-outline-variant rounded-lg bg-white font-label-md text-label-md text-primary">1</button>
+<button class="px-4 py-2 border border-outline-variant rounded-lg hover:bg-white font-label-md text-label-md">2</button>
+<button class="px-4 py-2 border border-outline-variant rounded-lg hover:bg-white font-label-md text-label-md">3</button>
+<button class="p-2 border border-outline-variant rounded-lg hover:bg-white transition-colors">
+<span class="material-symbols-outlined text-[20px]" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Quick Action Cards Section -->
+<div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-8">
+<div class="relative h-64 rounded-2xl overflow-hidden shadow-lg group cursor-pointer">
+<img alt="Vista Mapa" class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="clean digital map interface with blue pin drops and route lines in a modern tech style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuChzErd78w-7DA8UB4ZxDYWMBAOKXZzdW716y3nEG5yFqDGVoxR3Ndsw7f5U1dtOTI1FsLsykExGRZyBVJxVv8F7Kc7xvkIuXYIFGW4-51UUdSYmMCrR9DM8rcZF2nQsHKUWIknAZ98XhI1G4h3tlRxIepXH6JoRzJ8_I3SHxWiAEoi9FpW0URUJut4PHAqLAc83y1C--bkP_s40WgP1N6Wbk7SySiRxgzbPvxwhsGGnmpFwtkoqdMWYB72EnNCrN0d7khEpMbKKrjO"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#004583]/90 to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-6">
+<h4 class="text-white text-xl font-bold">Explorar Mapa Completo</h4>
+<p class="text-blue-100 text-sm mt-1">Monitoree todas las unidades en un mapa interactivo de alta precisión.</p>
+<div class="mt-4 flex items-center gap-2 text-white font-bold text-sm">
+                            Ir al mapa <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</div>
+</div>
+</div>
+<div class="relative h-64 rounded-2xl overflow-hidden shadow-lg group cursor-pointer">
+<img alt="Reportes" class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="professional business dashboard showing graphs and data visualization with blue and grey tones" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJVFDe1RuZXs-GGsNRlg7WMCnQiEmrJINhkCCliNG3cZ2AHqNiadaX2PNMewfBn-Q4J95HulgO5xqbURZ8YvIKsXDHO5jVQv0OUUp8efHc_wQJlXgi-FMVB9dWDtmFHqnoPZcrSf0H1HD6eROYQLJC56qeY7FgJJmJrADkVckSjSnCkQXjTC7VWl9SF6sAadd2qH5XsrMyuJSvEfdimH3eN2IiSoOVcFDTiqiM-M4XzUkciZhBWOgIPcnleBdOWjYCregC1gssj7_v"/>
+<div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-6">
+<h4 class="text-white text-xl font-bold">Reportes de Eficiencia</h4>
+<p class="text-slate-200 text-sm mt-1">Analice los tiempos de entrega y cumplimiento de rutas históricas.</p>
+<div class="mt-4 flex items-center gap-2 text-white font-bold text-sm">
+                            Ver analíticas <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

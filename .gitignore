@@ -1,0 +1,16 @@
+vendor/
+tmp_forms/
+
+web-admin/node_modules/
+web-admin/dist/
+web-admin/.env
+
+*.log
+*.tmp
+*.bak
+
+google-services.json
+*.firebase-adminsdk-*.json
+*.service-account*.json
+web-admin/google-services.json
+web-admin/*firebase-adminsdk*.json

@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-secondary-fixed": "#0b1b36",
+                      "surface-bright": "#f9f9ff",
+                      "secondary": "#505e7d",
+                      "on-secondary-container": "#515f7e",
+                      "on-primary-fixed": "#001c3a",
+                      "tertiary-container": "#00657b",
+                      "on-error-container": "#93000a",
+                      "outline-variant": "#c1c6d3",
+                      "surface-container": "#e9eefc",
+                      "on-tertiary-container": "#95e0f9",
+                      "background": "#f9f9ff",
+                      "inverse-surface": "#2b313b",
+                      "primary-container": "#005dac",
+                      "secondary-fixed-dim": "#b8c6ea",
+                      "surface-dim": "#d5dae8",
+                      "surface-container-low": "#f0f3ff",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-container-high": "#e3e8f6",
+                      "primary-fixed-dim": "#a6c8ff",
+                      "inverse-primary": "#a6c8ff",
+                      "on-tertiary-fixed": "#001f27",
+                      "tertiary": "#004c5c",
+                      "surface": "#f9f9ff",
+                      "on-secondary": "#ffffff",
+                      "secondary-fixed": "#d8e2ff",
+                      "on-primary-container": "#bfd7ff",
+                      "on-primary": "#ffffff",
+                      "on-tertiary": "#ffffff",
+                      "tertiary-fixed-dim": "#86d1ea",
+                      "on-background": "#161c26",
+                      "surface-tint": "#065fae",
+                      "primary": "#004583",
+                      "on-error": "#ffffff",
+                      "surface-variant": "#dde2f1",
+                      "outline": "#727783",
+                      "surface-container-highest": "#dde2f1",
+                      "secondary-container": "#ccdafe",
+                      "on-surface-variant": "#414751",
+                      "on-surface": "#161c26",
+                      "on-primary-fixed-variant": "#004786",
+                      "error": "#ba1a1a",
+                      "inverse-on-surface": "#ecf0ff",
+                      "tertiary-fixed": "#b3ebff",
+                      "primary-fixed": "#d4e3ff",
+                      "on-tertiary-fixed-variant": "#004e5f",
+                      "on-secondary-fixed-variant": "#394764",
+                      "error-container": "#ffdad6"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "card_padding": "16px",
+                      "base": "8px",
+                      "touch_target_min": "48px",
+                      "gutter": "12px",
+                      "edge_margin": "16px"
+              },
+              "fontSize": {
+                      "title-md": ["16px", {"lineHeight": "24px", "letterSpacing": "0.15px", "fontWeight": "500"}],
+                      "title-lg": ["22px", {"lineHeight": "28px", "letterSpacing": "0px", "fontWeight": "500"}],
+                      "display-lg": ["57px", {"lineHeight": "64px", "letterSpacing": "-0.25px", "fontWeight": "400"}],
+                      "body-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.25px", "fontWeight": "400"}],
+                      "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.5px", "fontWeight": "500"}],
+                      "headline-md": ["28px", {"lineHeight": "36px", "letterSpacing": "0px", "fontWeight": "600"}],
+                      "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.1px", "fontWeight": "500"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "0px", "fontWeight": "600"}],
+                      "body-lg": ["16px", {"lineHeight": "24px", "letterSpacing": "0.5px", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface min-h-screen">
+<!-- SideNavBar Shell -->
+<aside class="fixed inset-y-0 left-0 w-64 flex flex-col p-4 z-50 overflow-y-auto bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 shadow-lg dark:shadow-none">
+<div class="mb-8 px-4">
+<h1 class="text-lg font-black tracking-tight text-blue-700 dark:text-blue-500">SalesManager</h1>
+<p class="text-xs font-medium text-slate-500">Administración</p>
+</div>
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-sans text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="shopping_cart">shopping_cart</span>
+<span class="font-sans text-sm font-medium">Pedidos</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span class="font-sans text-sm font-medium">Clientes</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-blue-50 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 rounded-lg font-semibold active:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="font-sans text-sm font-medium">CxC</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="location_on">location_on</span>
+<span class="font-sans text-sm font-medium">Ubicaciones</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="map">map</span>
+<span class="font-sans text-sm font-medium">Rutas</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="manage_accounts">manage_accounts</span>
+<span class="font-sans text-sm font-medium">Usuarios</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-sans text-sm font-medium">Ajustes</span>
+</a>
+</nav>
+</aside>
+<!-- TopAppBar Shell -->
+<header class="fixed top-0 right-0 left-64 h-16 flex items-center justify-between px-6 z-40 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex items-center gap-4">
+<span class="text-xl font-bold text-blue-700 dark:text-blue-500">Gestión de Ventas</span>
+<div class="h-6 w-[1px] bg-slate-200"></div>
+<span class="font-sans text-sm font-medium text-slate-500">CxC / Detalle de Abonos</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full hover:bg-slate-50 transition-colors">
+<span class="material-symbols-outlined text-slate-600" data-icon="notifications">notifications</span>
+</button>
+<div class="flex items-center gap-2 pl-2 border-l border-slate-200">
+<div class="w-8 h-8 rounded-full overflow-hidden bg-slate-200">
+<img alt="Avatar de usuario" class="w-full h-full object-cover" data-alt="professional portrait of a sales manager in a corporate office setting with soft natural light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIlHx54HxhYtrV-ao2IbHVQuW8f_0Sw78qB-hNJm90BQ8vIMI3pUTby7ttX_RINSHdX05QhK2XQWdytdKdD6IVQuDTd4k0WGDV7Um13SP8xW61MJZztS1GnBPfAnpZ62ARq5tpN1WQ1Srdq3GndKVSLFW6egdzz7iKG6XVWAFcyTzQpcf2ZCEpsMnpn9B_gdVj_LP2obEmQr6Y2gycnq6sWTO5ImNvkpNNeXe1mPsDatLfY7zTVcAwVbCKatAA3m9UOvcqznrbYC7Z"/>
+</div>
+<span class="material-symbols-outlined text-slate-600" data-icon="account_circle">account_circle</span>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-24 pb-12 px-8">
+<!-- Dashboard Header -->
+<div class="mb-8 flex justify-between items-end">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Detalle de Cuenta #CXC-8821</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Cliente: Distribuidora Sol S.A. | Factura: FA-9032</p>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 px-4 py-2 border border-outline rounded-lg text-label-lg font-label-lg hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[20px]" data-icon="print">print</span>
+                    Imprimir Estado
+                </button>
+<button class="flex items-center gap-2 px-6 py-2 bg-primary text-on-primary rounded-lg text-label-lg font-label-lg shadow-sm hover:opacity-90 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[20px]" data-icon="share">share</span>
+                    Enviar por Correo
+                </button>
+</div>
+</div>
+<!-- Financial Summary Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-[0_2px_8px_rgba(0,0,0,0.04)] border border-outline-variant">
+<div class="flex items-center gap-3 mb-4">
+<div class="p-2 bg-primary-container/10 rounded-lg">
+<span class="material-symbols-outlined text-primary" data-icon="account_balance_wallet">account_balance_wallet</span>
+</div>
+<span class="font-label-lg text-label-lg text-on-surface-variant uppercase tracking-wider">Monto Total</span>
+</div>
+<p class="font-headline-lg text-headline-lg text-on-surface">$12,450.00</p>
+<div class="mt-2 flex items-center text-xs font-medium text-slate-500">
+<span class="material-symbols-outlined text-xs mr-1" data-icon="info">info</span>
+                    Incluye impuestos aplicados
+                </div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-[0_2px_8px_rgba(0,0,0,0.04)] border border-outline-variant">
+<div class="flex items-center gap-3 mb-4">
+<div class="p-2 bg-tertiary-container/10 rounded-lg">
+<span class="material-symbols-outlined text-tertiary-container" data-icon="verified">verified</span>
+</div>
+<span class="font-label-lg text-label-lg text-on-surface-variant uppercase tracking-wider">Total Pagado</span>
+</div>
+<p class="font-headline-lg text-headline-lg text-tertiary-container">$8,200.00</p>
+<div class="mt-2 w-full bg-slate-100 rounded-full h-1.5 overflow-hidden">
+<div class="bg-tertiary-container h-full rounded-full" style="width: 65%;"></div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-[0_2px_8px_rgba(0,0,0,0.04)] border border-outline-variant">
+<div class="flex items-center gap-3 mb-4">
+<div class="p-2 bg-error-container/20 rounded-lg">
+<span class="material-symbols-outlined text-error" data-icon="pending_actions">pending_actions</span>
+</div>
+<span class="font-label-lg text-label-lg text-on-surface-variant uppercase tracking-wider">Saldo Pendiente</span>
+</div>
+<p class="font-headline-lg text-headline-lg text-error">$4,250.00</p>
+<p class="mt-2 font-label-md text-label-md text-error flex items-center">
+<span class="material-symbols-outlined text-xs mr-1" data-icon="warning">warning</span>
+                    Vencimiento en 5 días
+                </p>
+</div>
+</div>
+<!-- Asymmetric Layout for Transactional Details -->
+<div class="grid grid-cols-12 gap-8">
+<!-- Payment History Column -->
+<div class="col-span-12 lg:col-span-8">
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden shadow-[0_2px_8px_rgba(0,0,0,0.04)]">
+<div class="px-6 py-4 border-b border-outline-variant flex justify-between items-center bg-surface-container-low/30">
+<h3 class="font-title-lg text-title-lg text-on-surface">Historial de Pagos</h3>
+<div class="flex items-center gap-2">
+<span class="text-xs text-on-surface-variant">Filtrar por:</span>
+<select class="text-xs border-none bg-transparent focus:ring-0 font-bold text-primary">
+<option>Más Recientes</option>
+<option>Monto Mayor</option>
+</select>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low/10">
+<th class="px-6 py-3 font-label-lg text-label-lg text-on-surface-variant uppercase">Fecha</th>
+<th class="px-6 py-3 font-label-lg text-label-lg text-on-surface-variant uppercase">Referencia</th>
+<th class="px-6 py-3 font-label-lg text-label-lg text-on-surface-variant uppercase">Método</th>
+<th class="px-6 py-3 font-label-lg text-label-lg text-on-surface-variant uppercase text-right">Monto</th>
+<th class="px-6 py-3 font-label-lg text-label-lg text-on-surface-variant uppercase text-center">Estado</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-6 py-4 font-body-md text-body-md text-on-surface">15 Oct, 2023</td>
+<td class="px-6 py-4 font-body-md text-body-md text-on-surface font-semibold">TR-5521</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant text-sm" data-icon="account_balance">account_balance</span>
+<span class="font-body-md text-body-md text-on-surface">Transferencia</span>
+</div>
+</td>
+<td class="px-6 py-4 font-body-md text-body-md text-on-surface text-right font-bold">$3,200.00</td>
+<td class="px-6 py-4 text-center">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">Confirmado</span>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-6 py-4 font-body-md text-body-md text-on-surface">02 Oct, 2023</td>
+<td class="px-6 py-4 font-body-md text-body-md text-on-surface font-semibold">CH-102</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant text-sm" data-icon="payments">payments</span>
+<span class="font-body-md text-body-md text-on-surface">Cheque</span>
+</div>
+</td>
+<td class="px-6 py-4 font-body-md text-body-md text-on-surface text-right font-bold">$2,000.00</td>
+<td class="px-6 py-4 text-center">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">Confirmado</span>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-6 py-4 font-body-md text-body-md text-on-surface">20 Sep, 2023</td>
+<td class="px-6 py-4 font-body-md text-body-md text-on-surface font-semibold">TR-4991</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant text-sm" data-icon="account_balance">account_balance</span>
+<span class="font-body-md text-body-md text-on-surface">Transferencia</span>
+</div>
+</td>
+<td class="px-6 py-4 font-body-md text-body-md text-on-surface text-right font-bold">$3,000.00</td>
+<td class="px-6 py-4 text-center">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">Confirmado</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="mt-8 bg-surface-container-high/20 border border-dashed border-outline rounded-xl p-8 flex flex-col items-center justify-center text-center">
+<div class="w-16 h-16 bg-white rounded-full flex items-center justify-center shadow-sm mb-4">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="receipt_long">receipt_long</span>
+</div>
+<h4 class="font-title-md text-title-md text-on-surface mb-1">Generar Reporte Detallado</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Obtén un PDF con la conciliación bancaria y firmas autorizadas.</p>
+<button class="bg-white px-6 py-2 border border-primary text-primary rounded-lg font-label-lg text-label-lg hover:bg-primary hover:text-white transition-all">
+                        Descargar Documento
+                    </button>
+</div>
+</div>
+<!-- New Payment Form Sidebar -->
+<div class="col-span-12 lg:col-span-4">
+<div class="sticky top-24 bg-surface-container-lowest rounded-xl border border-outline-variant shadow-lg p-6">
+<div class="flex items-center gap-3 mb-6">
+<div class="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="add_card">add_card</span>
+</div>
+<div>
+<h3 class="font-title-lg text-title-lg text-on-surface">Registrar Abono</h3>
+<p class="text-xs text-on-surface-variant">Ingrese los datos del nuevo pago</p>
+</div>
+</div>
+<form class="space-y-4">
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1.5 px-1">Fecha del Pago</label>
+<div class="relative">
+<input class="w-full h-12 bg-white border border-outline-variant rounded-lg px-4 text-body-md focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all" type="date"/>
+</div>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1.5 px-1">Monto a Abonar ($)</label>
+<input class="w-full h-12 bg-white border border-outline-variant rounded-lg px-4 text-body-md font-bold text-on-surface focus:ring-2 focus:ring-primary outline-none transition-all" placeholder="0.00" type="number"/>
+<p class="text-[10px] mt-1 text-on-surface-variant italic">Saldo disponible: $4,250.00</p>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1.5 px-1">Método de Pago</label>
+<select class="w-full h-12 bg-white border border-outline-variant rounded-lg px-4 text-body-md focus:ring-2 focus:ring-primary outline-none transition-all appearance-none cursor-pointer">
+<option>Efectivo</option>
+<option>Transferencia Bancaria</option>
+<option>Cheque</option>
+<option>Tarjeta Débito/Crédito</option>
+</select>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1.5 px-1">Número de Referencia</label>
+<input class="w-full h-12 bg-white border border-outline-variant rounded-lg px-4 text-body-md focus:ring-2 focus:ring-primary outline-none transition-all" placeholder="Ej: TR-00123" type="text"/>
+</div>
+<div class="pt-4">
+<button class="w-full bg-primary text-on-primary h-14 rounded-lg font-title-md text-title-md shadow-md hover:bg-primary-container active:scale-95 transition-all" type="submit">
+                                Guardar Abono
+                            </button>
+<p class="text-center text-[11px] text-on-surface-variant mt-3 px-4 leading-relaxed">
+                                Al guardar, se enviará una notificación automática al cliente y se actualizará el inventario vinculado.
+                            </p>
+</div>
+</form>
+</div>
+</div>
+</div>
+</main>
+<!-- FAB for quick action (Optional based on intent) -->
+<button class="fixed bottom-8 right-8 w-14 h-14 bg-primary text-on-primary rounded-full shadow-2xl flex items-center justify-center active:scale-90 transition-transform z-50">
+<span class="material-symbols-outlined" data-icon="support_agent">support_agent</span>
+</button>
+</body></html>

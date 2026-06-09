@@ -1,0 +1,792 @@
+Desarrolla una aplicación Android completa llamada VentasRancheras.
+
+PACKAGE:
+com.bsolutions.ventasrancheras
+
+STACK OBLIGATORIO:
+- Kotlin
+- Jetpack Compose
+- Material 3
+- MVVM
+- Clean Architecture
+- Hilt
+- Navigation Compose
+- Firebase Auth
+- Firebase Firestore
+- Firebase Cloud Messaging
+- Room
+- WorkManager
+- Coroutines
+- Flow / StateFlow
+- DataStore
+- Offline First
+
+IMPORTANTE:
+El sistema debe ser sencillo, práctico y rápido. No crear un ERP pesado.
+
+ROLES:
+Solo existen 2 roles:
+
+1. vendor
+Vendedor.
+
+2. admin
+Administrador / Local.
+
+Los roles deben manejarse siempre en minúscula:
+- vendor
+- admin
+
+No usar:
+- VENDOR
+- ADMIN
+- ADMIN_LOCAL
+- ADMINISTRATOR
+
+REGLAS DE NEGOCIO:
+1. El vendedor NO factura.
+2. El vendedor NO cobra.
+3. El vendedor NO descuenta inventario.
+4. El vendedor solo crea clientes y toma pedidos.
+5. El admin aprueba pedidos, factura, despacha y cobra.
+6. El pedido NO descuenta inventario.
+7. La factura SÍ descuenta inventario.
+8. Producto vencido NO se puede facturar ni despachar.
+9. Productos próximos a vencer deben mostrar alerta.
+10. Al facturar/despachar usar FEFO:
+   First Expired, First Out.
+   Primero sale el lote que vence más pronto.
+11. La app debe funcionar offline first.
+12. Todo se guarda localmente primero en Room.
+13. Luego se sincroniza con Firebase cuando haya internet.
+
+ESTRUCTURA DEL PROYECTO:
+
+com.bsolutions.ventasrancheras
+
+data/
+  local/
+    dao/
+    entity/
+    database/
+  remote/
+    firebase/
+    dto/
+  repository/
+
+domain/
+  model/
+  repository/
+  usecase/
+
+presentation/
+  navigation/
+  theme/
+  components/
+  screens/
+    auth/
+    vendor/
+    admin/
+    clients/
+    orders/
+    billing/
+    dispatch/
+    payments/
+    inventory/
+    notifications/
+    sync/
+    settings/
+
+di/
+workers/
+utils/
+
+FIREBASE:
+
+Usar:
+- Firebase Authentication con Email/Password
+- Firestore
+- Firebase Cloud Messaging
+
+Colecciones Firestore:
+- users
+- clients
+- products
+- product_batches
+- orders
+- order_details
+- invoices
+- invoice_details
+- payments
+- inventory
+- notifications
+- settings
+
+USERS:
+
+users/{uid}
+
+Campos:
+- uid
+- name
+- email
+- role: "vendor" o "admin"
+- active
+- createdAt
+- updatedAt
+
+Si el usuario no tiene role, no permitir entrar y mostrar:
+"El usuario no tiene rol asignado"
+
+AUTH:
+
+Login:
+- email
+- password
+
+Después de iniciar sesión:
+- obtener uid desde Firebase Auth
+- buscar users/{uid}
+- leer role
+- navegar según rol
+
+Si role == "vendor":
+ir a VendorDashboardScreen
+
+Si role == "admin":
+ir a AdminDashboardScreen
+
+No asignar vendor por defecto.
+
+ROOM:
+
+Crear entidades:
+- UserEntity
+- ClientEntity
+- ProductEntity
+- ProductBatchEntity
+- OrderEntity
+- OrderDetailEntity
+- InvoiceEntity
+- InvoiceDetailEntity
+- PaymentEntity
+- InventoryEntity
+- NotificationEntity
+- SyncQueueEntity
+- SettingEntity
+
+Cada entidad sincronizable debe tener:
+- localId
+- serverId
+- uuid
+- syncStatus
+- createdAt
+- updatedAt
+
+syncStatus:
+- PENDING
+- SYNCED
+- FAILED
+
+PANTALLAS PRINCIPALES:
+
+A) PANTALLAS GENERALES
+
+1. SplashScreen
+Función:
+- Verificar sesión activa.
+- Verificar rol.
+- Redirigir según rol.
+
+2. LoginScreen
+Elementos:
+- Logo/nombre de app
+- Email
+- Contraseña
+- Botón iniciar sesión
+- Indicador de carga
+- Mensaje de error
+
+Validaciones:
+- Email requerido
+- Contraseña requerida
+- Usuario activo
+- Rol asignado
+
+3. SyncScreen
+Elementos:
+- Estado de internet
+- Última sincronización
+- Cantidad de registros pendientes
+- Errores
+- Botón sincronizar ahora
+
+4. NotificationsScreen
+Elementos:
+- Lista de notificaciones
+- Tipo
+- Fecha
+- Estado leída/no leída
+
+Tipos:
+- nuevo pedido
+- pedido aprobado
+- pedido rechazado
+- pedido facturado
+- pedido despachado
+- producto próximo a vencer
+- producto vencido
+- error de sincronización
+
+B) PANTALLAS VENDEDOR
+
+5. VendorDashboardScreen
+Mostrar tarjetas:
+- Pedidos de hoy
+- Pendientes de sincronizar
+- Clientes creados hoy
+
+Acciones rápidas:
+- Nuevo cliente
+- Nuevo pedido
+- Pedidos del día
+- Sincronizar
+
+6. VendorClientsScreen
+Elementos:
+- Buscador
+- Lista de clientes
+- Botón crear cliente
+
+Cada cliente muestra:
+- Nombre
+- Teléfono
+- Dirección
+
+7. CreateClientScreen
+Campos:
+- Nombre
+- Teléfono
+- Dirección
+- Negocio opcional
+
+Acciones:
+- Guardar cliente
+- Cancelar
+
+Debe guardar offline si no hay internet.
+
+8. CreateOrderScreen
+Flujo:
+- Seleccionar cliente
+- Buscar producto
+- Agregar cantidad
+- Observación opcional
+- Guardar pedido
+
+Importante:
+El pedido no descuenta inventario.
+
+9. OrderCartScreen
+Mostrar:
+- Cliente
+- Productos agregados
+- Cantidades
+- Observación
+- Total estimado opcional
+
+Acciones:
+- Guardar pedido
+- Cancelar
+
+10. VendorOrdersScreen
+Lista de pedidos del día.
+
+Mostrar:
+- Cliente
+- Fecha
+- Estado
+- Cantidad de productos
+
+Estados:
+- pendiente_sync
+- enviado
+- recibido
+- aprobado
+- rechazado
+- facturado
+- despachado
+- cancelado
+
+11. VendorOrderDetailScreen
+Mostrar:
+- Cliente
+- Productos
+- Cantidades
+- Estado
+- Fecha
+- Observación
+
+C) PANTALLAS ADMIN / LOCAL
+
+12. AdminDashboardScreen
+Mostrar tarjetas:
+- Pedidos nuevos
+- Facturas del día
+- Cobros del día
+- Productos próximos a vencer
+- Productos vencidos
+
+Accesos:
+- Pedidos
+- Facturación
+- Inventario
+- Cobros
+- Notificaciones
+
+13. AdminOrdersScreen
+Lista de pedidos recibidos.
+
+Filtros simples:
+- Hoy
+- Pendientes
+- Aprobados
+- Facturados
+
+Mostrar:
+- Cliente
+- Vendedor
+- Fecha
+- Estado
+
+14. AdminOrderDetailScreen
+Mostrar:
+- Cliente
+- Vendedor
+- Productos
+- Cantidades
+- Observación
+- Fecha
+- Estado
+
+Acciones:
+- Aprobar
+- Rechazar
+- Facturar
+
+15. BillingScreen
+Función:
+Generar factura desde pedido aprobado.
+
+Mostrar:
+- Cliente
+- Productos
+- Cantidades
+- Subtotal
+- Descuento
+- Impuesto
+- Total
+
+Métodos de pago:
+- efectivo
+- transferencia
+- crédito
+
+Acciones:
+- Generar factura
+- Cancelar
+
+Validaciones:
+- Validar inventario
+- Validar lotes
+- No permitir productos vencidos
+- Aplicar FEFO al descontar inventario
+
+16. InvoicesTodayScreen
+Mostrar:
+- Número de factura
+- Cliente
+- Total
+- Estado
+- Método de pago
+- Fecha
+
+Estados:
+- emitida
+- pagada
+- parcial
+- credito
+- anulada
+
+17. DispatchScreen
+Mostrar:
+- Factura
+- Cliente
+- Productos
+- Cantidades
+- Estado
+
+Acción:
+- Marcar como despachado
+
+18. PaymentsScreen
+Mostrar:
+- Cliente
+- Factura
+- Monto pendiente
+- Método de pago
+
+Acciones:
+- Pago completo
+- Pago parcial
+
+Métodos:
+- efectivo
+- transferencia
+
+19. InventoryScreen
+Mostrar:
+- Buscador
+- Lista de productos
+- Cantidad disponible
+- Vencimiento más cercano
+- Estado
+
+Estados visuales:
+- normal
+- bajo inventario
+- próximo a vencer
+- vencido
+
+20. InventoryEntryScreen
+Campos:
+- Producto
+- Cantidad
+- Costo
+- Precio
+- Lote
+- Fecha de vencimiento opcional
+
+Acción:
+- Guardar entrada
+
+21. ProductDetailScreen
+Mostrar:
+- Nombre
+- Código
+- Cantidad total
+- Precio
+- Vencimiento más cercano
+
+Lotes:
+- Código de lote
+- Cantidad
+- Fecha de vencimiento
+- Estado
+
+22. ExpiringProductsScreen
+Mostrar:
+- Producto
+- Lote
+- Cantidad
+- Fecha de vencimiento
+- Días restantes
+
+23. ExpiredProductsScreen
+Mostrar:
+- Producto
+- Lote
+- Cantidad
+- Fecha de vencimiento
+
+Acción:
+- Marcar para retiro
+
+24. SettingsScreen
+Opciones:
+- Datos de empresa
+- Días para alerta de vencimiento
+- Configuración de impresora Bluetooth opcional
+- Cerrar sesión
+
+NAVEGACIÓN:
+
+Vendor bottom navigation:
+- Inicio
+- Clientes
+- Pedidos
+- Sync
+
+Admin bottom navigation:
+- Inicio
+- Pedidos
+- Inventario
+- Cobros
+- Más
+
+En tablets:
+- Usar NavigationRail
+
+DISEÑO:
+
+Debe existir Design System propio:
+
+presentation/theme/
+- AppTheme.kt
+- AppColors.kt
+- AppTypography.kt
+- AppSpacing.kt
+- AppShapes.kt
+- AppDimens.kt
+
+presentation/components/
+- AppButton.kt
+- AppTextField.kt
+- AppCard.kt
+- AppTopBar.kt
+- AppStatusChip.kt
+- AppSearchBar.kt
+- AppBottomBar.kt
+- AppNavigationRail.kt
+- AppEmptyState.kt
+- AppLoadingState.kt
+- AppErrorState.kt
+- AppSectionHeader.kt
+- AppInfoCard.kt
+
+REGLAS UI:
+
+1. No usar colores hardcodeados.
+2. No usar tamaños mágicos repetidos.
+3. Todo debe venir de AppColors, AppTypography, AppSpacing, AppShapes y AppDimens.
+4. Usar Material 3.
+5. Usar Scaffold.
+6. Usar LazyColumn para listas.
+7. Formularios deben tener scroll.
+8. No cortar textos.
+9. Botones grandes y claros.
+10. Diseño sencillo, práctico y profesional.
+
+ESTÁNDARES DE TAMAÑO:
+
+AppDimens debe incluir:
+
+object AppDimens {
+    val screenPadding = 16.dp
+    val buttonHeight = 56.dp
+    val smallButtonHeight = 48.dp
+    val textFieldHeight = 56.dp
+    val cardPadding = 16.dp
+    val itemSpacing = 12.dp
+    val cardRadius = 16.dp
+    val topBarHeight = 64.dp
+    val bottomBarHeight = 80.dp
+}
+
+Touch target mínimo:
+48dp x 48dp
+
+Botón principal:
+56dp de alto
+
+TextField:
+56dp de alto
+
+Cards:
+16dp padding
+
+RESPONSIVE:
+
+La app debe funcionar correctamente en:
+- teléfonos pequeños
+- teléfonos medianos
+- teléfonos grandes
+- tablets
+- vertical
+- horizontal
+- diferentes densidades DPI
+
+Breakpoints:
+- Compact < 600dp
+- Medium 600dp - 839dp
+- Expanded >= 840dp
+
+Reglas:
+- Compact: 1 columna
+- Medium: 2 columnas
+- Expanded: 3 o 4 columnas cuando aplique
+- NavigationBar en móvil
+- NavigationRail en tablet
+- LazyVerticalGrid para dashboard en tablets
+
+NOTIFICACIONES:
+
+Implementar:
+- Firebase Cloud Messaging
+- Notificaciones locales
+
+Eventos:
+- Nuevo pedido recibido
+- Pedido aprobado
+- Pedido rechazado
+- Pedido facturado
+- Pedido despachado
+- Producto próximo a vencer
+- Producto vencido
+- Error de sincronización
+- Sincronización completada
+
+SINCRONIZACIÓN:
+
+Usar WorkManager.
+
+Orden:
+1. Clientes creados offline
+2. Pedidos creados offline
+3. Facturas
+4. Pagos
+5. Inventario
+6. Notificaciones
+7. Descargar cambios nuevos
+
+Reglas:
+- Evitar duplicados usando uuid.
+- Si falla, marcar syncStatus FAILED.
+- Si se sube correctamente, marcar SYNCED.
+- Mostrar errores en SyncScreen.
+
+MODELOS PRINCIPALES:
+
+Client:
+- id
+- uuid
+- name
+- phone
+- address
+- businessName
+- createdBy
+- syncStatus
+
+Product:
+- id
+- uuid
+- code
+- name
+- price
+- cost
+- hasExpiration
+- active
+
+ProductBatch:
+- id
+- uuid
+- productId
+- batchCode
+- quantity
+- expirationDate
+- status
+
+Order:
+- id
+- uuid
+- clientId
+- clientName
+- sellerId
+- status
+- observation
+- createdAt
+- syncStatus
+
+OrderDetail:
+- id
+- orderId
+- productId
+- productName
+- quantity
+- price
+
+Invoice:
+- id
+- uuid
+- orderId
+- clientId
+- invoiceNumber
+- subtotal
+- discount
+- tax
+- total
+- paymentMethod
+- status
+- createdAt
+
+Payment:
+- id
+- uuid
+- invoiceId
+- clientId
+- amount
+- method
+- createdAt
+
+Inventory:
+- id
+- productId
+- batchId
+- quantity
+- status
+
+ESTADOS:
+
+OrderStatus:
+- pendiente_sync
+- enviado
+- recibido
+- aprobado
+- rechazado
+- facturado
+- despachado
+- cancelado
+
+InvoiceStatus:
+- emitida
+- pagada
+- parcial
+- credito
+- anulada
+
+BatchStatus:
+- disponible
+- proximo_a_vencer
+- vencido
+- agotado
+
+SyncStatus:
+- pending
+- synced
+- failed
+
+ENTREGA ESPERADA:
+
+1. Crear estructura del proyecto.
+2. Crear Design System.
+3. Crear navegación.
+4. Crear pantallas con datos mock.
+5. Crear ViewModels básicos.
+6. Crear modelos de dominio.
+7. Crear Room entities.
+8. Crear Firebase repositories.
+9. Crear login funcional.
+10. Crear navegación por rol.
+11. Crear sincronización base con WorkManager.
+12. Crear notificaciones base.
+13. Dejar pantallas listas para conectar datos reales.
+
+IMPORTANTE:
+No rediseñar innecesariamente.
+No sobrecargar el sistema.
+No agregar módulos fuera de los definidos.
+No usar roles distintos a vendor/admin.
+No permitir facturar desde vendedor.
+No descontar inventario al crear pedido.
+No permitir productos vencidos.
+Mantener todo en español en la interfaz.

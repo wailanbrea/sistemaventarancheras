@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Detalle de Ruta - AdminVentas</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-variant": "#dde2f1",
+                        "surface-container-high": "#e3e8f6",
+                        "on-surface": "#161c26",
+                        "on-secondary": "#ffffff",
+                        "secondary": "#505e7d",
+                        "tertiary": "#004c5c",
+                        "primary-fixed": "#d4e3ff",
+                        "secondary-fixed": "#d8e2ff",
+                        "inverse-on-surface": "#ecf0ff",
+                        "on-tertiary-fixed-variant": "#004e5f",
+                        "inverse-primary": "#a6c8ff",
+                        "on-tertiary-container": "#95e0f9",
+                        "outline-variant": "#c1c6d3",
+                        "on-secondary-fixed-variant": "#394764",
+                        "primary-container": "#005dac",
+                        "on-primary-container": "#bfd7ff",
+                        "error": "#ba1a1a",
+                        "secondary-fixed-dim": "#b8c6ea",
+                        "background": "#f9f9ff",
+                        "on-secondary-container": "#515f7e",
+                        "tertiary-fixed": "#b3ebff",
+                        "error-container": "#ffdad6",
+                        "on-surface-variant": "#414751",
+                        "outline": "#727783",
+                        "on-background": "#161c26",
+                        "on-tertiary-fixed": "#001f27",
+                        "surface-container-highest": "#dde2f1",
+                        "surface-bright": "#f9f9ff",
+                        "surface": "#f9f9ff",
+                        "on-error-container": "#93000a",
+                        "inverse-surface": "#2b313b",
+                        "surface-container": "#e9eefc",
+                        "secondary-container": "#ccdafe",
+                        "primary-fixed-dim": "#a6c8ff",
+                        "on-primary-fixed-variant": "#004786",
+                        "surface-dim": "#d5dae8",
+                        "on-primary-fixed": "#001c3a",
+                        "surface-tint": "#065fae",
+                        "primary": "#004583",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-low": "#f0f3ff",
+                        "tertiary-container": "#00657b",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed-dim": "#86d1ea",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed": "#0b1b36",
+                        "on-error": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "8px",
+                        "touch_target_min": "48px",
+                        "gutter": "12px",
+                        "card_padding": "16px",
+                        "edge_margin": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Inter"],
+                        "label-lg": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "title-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "title-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "0px", "fontWeight": "600"}],
+                        "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.1px", "fontWeight": "500"}],
+                        "display-lg": ["57px", {"lineHeight": "64px", "letterSpacing": "-0.25px", "fontWeight": "400"}],
+                        "title-md": ["16px", {"lineHeight": "24px", "letterSpacing": "0.15px", "fontWeight": "500"}],
+                        "headline-md": ["28px", {"lineHeight": "36px", "letterSpacing": "0px", "fontWeight": "600"}],
+                        "title-lg": ["22px", {"lineHeight": "28px", "letterSpacing": "0px", "fontWeight": "500"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "letterSpacing": "0.5px", "fontWeight": "400"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.5px", "fontWeight": "500"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.25px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background min-h-screen flex">
+<!-- SideNavBar (Authority Source: JSON) -->
+<aside class="h-screen w-64 border-r fixed left-0 top-0 border-slate-200 bg-white flex flex-col py-6">
+<div class="px-6 mb-8">
+<h1 class="text-xl font-black text-blue-700 mb-1">AdminVentas</h1>
+<p class="font-sans text-sm font-medium tracking-tight text-slate-500">Gestión Corporativa</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-50 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-sans text-sm font-medium tracking-tight">Ventas</span>
+</a>
+<!-- Active State: Rutas -->
+<a class="flex items-center gap-3 px-4 py-3 bg-blue-50 text-blue-700 border-r-4 border-blue-700 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="map">map</span>
+<span class="font-sans text-sm font-medium tracking-tight">Rutas</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-50 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-sans text-sm font-medium tracking-tight">Usuarios</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-50 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="font-sans text-sm font-medium tracking-tight">Inventario</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-50 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-sans text-sm font-medium tracking-tight">Configuración</span>
+</a>
+</nav>
+<div class="px-4 mt-auto">
+<button class="w-full flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-50 transition-colors duration-200 rounded-lg">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-sans text-sm font-medium tracking-tight">Cerrar Sesión</span>
+</button>
+</div>
+</aside>
+<main class="flex-1 ml-64 flex flex-col min-h-screen">
+<!-- TopNavBar (Authority Source: JSON) -->
+<header class="w-full h-16 border-b border-slate-200 bg-white/90 backdrop-blur-sm sticky top-0 z-10 flex justify-between items-center px-8">
+<div class="flex items-center gap-4">
+<span class="text-lg font-bold text-slate-900">Panel de Administración</span>
+<div class="h-6 w-px bg-slate-200"></div>
+<nav class="flex gap-4">
+<span class="text-blue-700 font-semibold border-b-2 border-blue-700 font-sans text-sm antialiased cursor-pointer">Detalle de Ruta</span>
+</nav>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-slate-400 text-lg" data-icon="search">search</span>
+<input class="pl-10 pr-4 py-1.5 bg-slate-100 border-none rounded-full text-sm w-64 focus:ring-2 focus:ring-blue-700/20 outline-none" placeholder="Buscar paradas o clientes..." type="text"/>
+</div>
+<div class="flex gap-4 items-center">
+<span class="material-symbols-outlined text-slate-500 cursor-pointer hover:text-blue-600" data-icon="notifications">notifications</span>
+<span class="material-symbols-outlined text-slate-500 cursor-pointer hover:text-blue-600" data-icon="help_outline">help_outline</span>
+<div class="flex items-center gap-2 cursor-pointer group">
+<span class="material-symbols-outlined text-slate-500 group-hover:text-blue-600" data-icon="account_circle">account_circle</span>
+<span class="text-sm font-medium text-slate-700 group-hover:text-blue-600">Admin</span>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<div class="p-8 max-w-7xl mx-auto w-full">
+<!-- Hero Header Section -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-8">
+<div>
+<div class="flex items-center gap-3 mb-2">
+<span class="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Ruta RT-2024-058</span>
+<span class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-green-100 text-green-700 text-xs font-bold">
+<span class="w-2 h-2 rounded-full bg-green-500"></span>
+                            EN PROGRESO
+                        </span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Zona Norte - Distribución A</h2>
+<p class="font-body-md text-body-md text-on-surface-variant flex items-center gap-4 mt-2">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-base" data-icon="calendar_today">calendar_today</span> 24 de Octubre, 2023</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-base" data-icon="person">person</span> Vendedor: Carlos Mendoza</span>
+</p>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 px-6 py-3 border border-outline text-on-surface font-label-lg text-label-lg rounded-xl hover:bg-surface-container transition-all active:scale-95 shadow-sm">
+<span class="material-symbols-outlined" data-icon="swap_horiz">swap_horiz</span>
+                        Reasignar Ruta
+                    </button>
+<button class="flex items-center gap-2 px-6 py-3 bg-primary text-on-primary font-label-lg text-label-lg rounded-xl hover:opacity-90 transition-all active:scale-95 shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined" data-icon="print">print</span>
+                        Exportar Manifiesto
+                    </button>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- Progress & Stats Card -->
+<div class="lg:col-span-4 bg-white rounded-xl p-card_padding border border-outline-variant shadow-[0_2px_8px_rgba(0,0,0,0.04)] flex flex-col">
+<h3 class="font-title-md text-title-md text-on-surface mb-6">Estado del Recorrido</h3>
+<div class="relative flex justify-center mb-8">
+<svg class="w-48 h-48 transform -rotate-90">
+<circle class="text-surface-container-high" cx="96" cy="96" fill="transparent" r="88" stroke="currentColor" stroke-width="12"></circle>
+<circle class="text-primary rounded-full transition-all duration-1000" cx="96" cy="96" fill="transparent" r="88" stroke="currentColor" stroke-dasharray="552.92" stroke-dashoffset="165.87" stroke-width="12"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-4xl font-bold text-on-surface">70%</span>
+<span class="text-xs font-medium text-on-surface-variant uppercase tracking-widest">Completado</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 mt-auto">
+<div class="p-4 bg-surface-container-low rounded-xl">
+<p class="text-xs font-bold text-on-surface-variant uppercase mb-1">Visitados</p>
+<p class="text-2xl font-bold text-on-surface">7 <span class="text-sm font-normal text-on-surface-variant">/ 10</span></p>
+</div>
+<div class="p-4 bg-surface-container-low rounded-xl">
+<p class="text-xs font-bold text-on-surface-variant uppercase mb-1">Pendientes</p>
+<p class="text-2xl font-bold text-error">3</p>
+</div>
+</div>
+</div>
+<!-- Map Visualization View -->
+<div class="lg:col-span-8 bg-white rounded-xl overflow-hidden border border-outline-variant shadow-[0_2px_8px_rgba(0,0,0,0.04)] relative min-h-[400px]">
+<img class="w-full h-full object-cover grayscale-[0.2] contrast-[0.9]" data-alt="Professional digital map interface showing a delivery route with pins and connecting blue lines on a clean light grey topography" data-location="Mexico City" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAc-Dg-NYljzCUjsbZeobqqwvyoFpMVnXmtjUs41YzAHhvBPO9F8v3-5dGq4GtiNRorMMzi-m5-Ig8ASRAmCDRTpPAofX23NlZQGit8epLSVjA9xfWLVEnkHuftI_xB87qO08K-G2zWWakZsRObZdig1BLxS45DTYvIUJzUkRyg02i_jXvwZ0PIv_UeGKa_I0GNK7-udwwqU6DNAcqEj4XqbkviPh_aEdDxyTuSy7ySA6kG4g8L7hrTdvAgfETS2mkUfFXV3N1yz7UN"/>
+<div class="absolute top-4 left-4 bg-white/90 backdrop-blur px-4 py-2 rounded-lg shadow-sm border border-outline-variant flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" data-icon="location_on">location_on</span>
+<div>
+<p class="text-xs font-bold text-on-surface-variant uppercase">Ubicación Actual</p>
+<p class="text-sm font-semibold text-on-surface">Colonia Condesa, CDMX</p>
+</div>
+</div>
+</div>
+<!-- Stops List Table -->
+<div class="lg:col-span-12 bg-white rounded-xl border border-outline-variant shadow-[0_2px_8px_rgba(0,0,0,0.04)] overflow-hidden">
+<div class="p-6 border-b border-outline-variant flex justify-between items-center">
+<h3 class="font-title-lg text-title-lg text-on-surface">Listado de Paradas</h3>
+<div class="flex gap-2">
+<span class="px-3 py-1 rounded-lg border border-outline-variant text-xs font-medium text-on-surface-variant flex items-center gap-1 cursor-pointer hover:bg-surface-container-low">
+<span class="material-symbols-outlined text-sm" data-icon="filter_list">filter_list</span> Filtrar
+                            </span>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low">
+<th class="px-6 py-4 font-label-lg text-label-lg text-on-surface-variant">Orden</th>
+<th class="px-6 py-4 font-label-lg text-label-lg text-on-surface-variant">Cliente</th>
+<th class="px-6 py-4 font-label-lg text-label-lg text-on-surface-variant">Dirección</th>
+<th class="px-6 py-4 font-label-lg text-label-lg text-on-surface-variant">Hora Estimada</th>
+<th class="px-6 py-4 font-label-lg text-label-lg text-on-surface-variant">Estado</th>
+<th class="px-6 py-4 font-label-lg text-label-lg text-on-surface-variant">Acciones</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<!-- Stop 1 -->
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="px-6 py-4"><span class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center font-bold text-slate-600 text-sm">01</span></td>
+<td class="px-6 py-4">
+<p class="font-title-md text-title-md text-on-surface">Abarrotes El Oasis</p>
+<p class="text-xs text-on-surface-variant">ID: CLI-9902</p>
+</td>
+<td class="px-6 py-4 font-body-md text-body-md text-on-surface-variant">Av. Insurgentes Sur 452, Roma Norte</td>
+<td class="px-6 py-4 font-body-md text-body-md text-on-surface">09:15 AM</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 rounded-full bg-green-100 text-green-700 text-xs font-bold flex items-center gap-1 w-fit">
+<span class="material-symbols-outlined text-sm" data-icon="check_circle">check_circle</span> Visitado
+                                        </span>
+</td>
+<td class="px-6 py-4">
+<span class="material-symbols-outlined text-slate-400 cursor-pointer hover:text-primary" data-icon="more_vert">more_vert</span>
+</td>
+</tr>
+<!-- Stop 2 -->
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="px-6 py-4"><span class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center font-bold text-slate-600 text-sm">02</span></td>
+<td class="px-6 py-4">
+<p class="font-title-md text-title-md text-on-surface">Tienda Doña Rosa</p>
+<p class="text-xs text-on-surface-variant">ID: CLI-8841</p>
+</td>
+<td class="px-6 py-4 font-body-md text-body-md text-on-surface-variant">Calle Colima 120, Condesa</td>
+<td class="px-6 py-4 font-body-md text-body-md text-on-surface">10:45 AM</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 rounded-full bg-green-100 text-green-700 text-xs font-bold flex items-center gap-1 w-fit">
+<span class="material-symbols-outlined text-sm" data-icon="check_circle">check_circle</span> Visitado
+                                        </span>
+</td>
+<td class="px-6 py-4">
+<span class="material-symbols-outlined text-slate-400 cursor-pointer hover:text-primary" data-icon="more_vert">more_vert</span>
+</td>
+</tr>
+<!-- Stop 3 (Pending) -->
+<tr class="hover:bg-surface-container-lowest transition-colors bg-blue-50/30">
+<td class="px-6 py-4"><span class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold text-sm">03</span></td>
+<td class="px-6 py-4">
+<p class="font-title-md text-title-md text-on-surface">Mini Super Central</p>
+<p class="text-xs text-on-surface-variant">ID: CLI-7123</p>
+</td>
+<td class="px-6 py-4 font-body-md text-body-md text-on-surface-variant">Paseo de la Reforma 222, Juárez</td>
+<td class="px-6 py-4 font-body-md text-body-md text-on-surface">12:30 PM</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 rounded-full bg-blue-100 text-blue-700 text-xs font-bold flex items-center gap-1 w-fit">
+<span class="material-symbols-outlined text-sm" data-icon="schedule">schedule</span> Pendiente
+                                        </span>
+</td>
+<td class="px-6 py-4">
+<span class="material-symbols-outlined text-slate-400 cursor-pointer hover:text-primary" data-icon="more_vert">more_vert</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Stats Overlay (Optional Task-Focused Detail) -->
+<footer class="mt-auto p-8 border-t border-outline-variant bg-white">
+<div class="flex flex-col md:flex-row justify-between items-center gap-6">
+<div class="flex gap-8">
+<div>
+<p class="text-xs font-bold text-on-surface-variant uppercase mb-1">Distancia Total</p>
+<p class="text-lg font-bold text-on-surface">42.5 km</p>
+</div>
+<div>
+<p class="text-xs font-bold text-on-surface-variant uppercase mb-1">Tiempo en Ruta</p>
+<p class="text-lg font-bold text-on-surface">4h 15m</p>
+</div>
+<div>
+<p class="text-xs font-bold text-on-surface-variant uppercase mb-1">Ventas Generadas</p>
+<p class="text-lg font-bold text-primary">$12,450.00</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<img class="w-12 h-12 rounded-full border-2 border-primary-fixed shadow-sm" data-alt="Close up portrait of a professional male delivery driver in his 30s wearing a blue corporate uniform smiling confidently" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCi_od7KaJyMrr_mt20Hwj3UKqnKpfZPZf7oa54yRKODV5HX0EdUm0rdbiuLaByzf8q5ouAlBa6SreEW2qsyk0jBSgIUhjADgizA_MVel6nV2GzL0_23zZgGaHw98SFpz2r8gwgvKzsM29O-IQkaE5rVC7APipenM2fkyCbhx9-xllJjJZ3o3vpAgLq2sefTH99zi1DFzfwWws2sZX6CgWLOt1Nx7PmTxZ7hDRO0uzTfq6WDdD_n_6HX5Kph72xPhk3-Kvxwh5yiD8M"/>
+<div>
+<p class="text-sm font-bold text-on-surface">Carlos Mendoza</p>
+<p class="text-xs text-on-surface-variant">Conductor Asignado • Unidad #42</p>
+</div>
+</div>
+</div>
+</footer>
+</main>
+</body></html>

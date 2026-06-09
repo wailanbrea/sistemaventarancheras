@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-fixed": "#0b1b36",
+                    "surface-bright": "#f9f9ff",
+                    "secondary": "#505e7d",
+                    "on-secondary-container": "#515f7e",
+                    "on-primary-fixed": "#001c3a",
+                    "tertiary-container": "#00657b",
+                    "on-error-container": "#93000a",
+                    "outline-variant": "#c1c6d3",
+                    "surface-container": "#e9eefc",
+                    "on-tertiary-container": "#95e0f9",
+                    "background": "#f9f9ff",
+                    "inverse-surface": "#2b313b",
+                    "primary-container": "#005dac",
+                    "secondary-fixed-dim": "#b8c6ea",
+                    "surface-dim": "#d5dae8",
+                    "surface-container-low": "#f0f3ff",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-high": "#e3e8f6",
+                    "primary-fixed-dim": "#a6c8ff",
+                    "inverse-primary": "#a6c8ff",
+                    "on-tertiary-fixed": "#001f27",
+                    "tertiary": "#004c5c",
+                    "surface": "#f9f9ff",
+                    "on-secondary": "#ffffff",
+                    "secondary-fixed": "#d8e2ff",
+                    "on-primary-container": "#bfd7ff",
+                    "on-primary": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "tertiary-fixed-dim": "#86d1ea",
+                    "on-background": "#161c26",
+                    "surface-tint": "#065fae",
+                    "primary": "#004583",
+                    "on-error": "#ffffff",
+                    "surface-variant": "#dde2f1",
+                    "outline": "#727783",
+                    "surface-container-highest": "#dde2f1",
+                    "secondary-container": "#ccdafe",
+                    "on-surface-variant": "#414751",
+                    "on-surface": "#161c26",
+                    "on-primary-fixed-variant": "#004786",
+                    "error": "#ba1a1a",
+                    "inverse-on-surface": "#ecf0ff",
+                    "tertiary-fixed": "#b3ebff",
+                    "primary-fixed": "#d4e3ff",
+                    "on-tertiary-fixed-variant": "#004e5f",
+                    "on-secondary-fixed-variant": "#394764",
+                    "error-container": "#ffdad6"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "title-md": ["Inter"],
+                    "title-lg": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "label-lg": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "title-md": ["16px", {"lineHeight": "24px", "letterSpacing": "0.15px", "fontWeight": "500"}],
+                    "title-lg": ["22px", {"lineHeight": "28px", "letterSpacing": "0px", "fontWeight": "500"}],
+                    "display-lg": ["57px", {"lineHeight": "64px", "letterSpacing": "-0.25px", "fontWeight": "400"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.25px", "fontWeight": "400"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.5px", "fontWeight": "500"}],
+                    "headline-md": ["28px", {"lineHeight": "36px", "letterSpacing": "0px", "fontWeight": "600"}],
+                    "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.1px", "fontWeight": "500"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "0px", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "letterSpacing": "0.5px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-background text-on-surface">
+<!-- SideNavBar (Shared Component) -->
+<aside class="fixed inset-y-0 left-0 w-64 flex flex-col p-4 z-50 overflow-y-auto bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 shadow-lg dark:shadow-none">
+<div class="flex items-center gap-3 mb-8 px-2">
+<div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined" data-icon="store">store</span>
+</div>
+<div>
+<h1 class="text-lg font-black tracking-tight text-blue-700 dark:text-blue-500">SalesManager</h1>
+<p class="text-xs font-medium text-slate-500">Administración</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-sans text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="shopping_cart">shopping_cart</span>
+<span class="font-sans text-sm font-medium">Pedidos</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-blue-50 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 rounded-lg font-semibold active:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span class="font-sans text-sm font-medium">Clientes</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="font-sans text-sm font-medium">CxC</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="location_on">location_on</span>
+<span class="font-sans text-sm font-medium">Ubicaciones</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="map">map</span>
+<span class="font-sans text-sm font-medium">Rutas</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="manage_accounts">manage_accounts</span>
+<span class="font-sans text-sm font-medium">Usuarios</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-sans text-sm font-medium">Ajustes</span>
+</a>
+</nav>
+</aside>
+<!-- TopNavBar (Shared Component) -->
+<header class="fixed top-0 right-0 left-64 h-16 flex items-center justify-between px-6 z-40 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm">search</span>
+<input class="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-full py-2 pl-10 pr-4 text-sm focus:ring-2 focus:ring-primary/20" placeholder="Buscar pedidos, facturas o productos..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-600 hover:bg-slate-50 rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<div class="flex items-center gap-2 pl-4 border-l border-slate-200">
+<div class="text-right">
+<p class="font-sans text-sm font-medium text-slate-900">Carlos Pérez</p>
+<p class="text-[10px] text-slate-500 uppercase tracking-wider">Supervisor</p>
+</div>
+<img alt="Avatar de usuario" class="w-8 h-8 rounded-full object-cover" data-alt="professional headshot of a middle-aged hispanic man in a blue shirt with clean office background lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDD6cwyJntV8FEKNnkuoIGi6ZMrNYEqjIqqrnWb5YW6p4mRDQA8Gjb1lZGt73mHKVDh_U0J5WeOV0aRN5hFSWH5QhUBn1BXt81thG3DfdDcVQYjNytUR8-NIkgH1WVGTvUxtDRLhZSk5qJz2AgiMBOw7eXpoAa-Q-0i8itzNu8RZWZnyR8Yej7_MbBHtA5JTcBe87gMtOsKt0LE3Y7ynne8yZPZxdc-bbGoNqu-k391oRt7H21QEcWW_0CHosjvkJSnCFBMa-tpl5D3"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-16 min-h-screen bg-surface">
+<div class="max-w-7xl mx-auto p-8">
+<!-- Breadcrumbs & Header Actions -->
+<div class="flex items-center justify-between mb-8">
+<div>
+<nav class="flex items-center gap-2 text-label-md text-secondary mb-2">
+<a class="hover:text-primary transition-colors" href="#">Clientes</a>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-on-surface">Detalle de Cliente</span>
+</nav>
+<h2 class="font-headline-md text-headline-md text-on-surface">Distribuidora La Excelencia S.A.</h2>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 px-4 py-2 border border-outline rounded-lg text-label-lg font-label-lg hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[20px]" data-icon="edit">edit</span>
+                        Editar
+                    </button>
+<button class="flex items-center gap-2 px-6 py-2 bg-primary text-on-primary rounded-lg text-label-lg font-label-lg shadow-sm hover:brightness-110 transition-all">
+<span class="material-symbols-outlined text-[20px]" data-icon="add">add</span>
+                        Nuevo Pedido
+                    </button>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-12 gap-6">
+<!-- Profile & Core Info Card -->
+<div class="col-span-12 lg:col-span-8 space-y-6">
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant shadow-[0_2px_8px_rgba(0,0,0,0.04)]">
+<div class="flex flex-col md:flex-row gap-8">
+<div class="relative">
+<div class="w-32 h-32 rounded-2xl bg-secondary-container flex items-center justify-center text-secondary text-4xl font-bold">
+                                    DE
+                                </div>
+<span class="absolute -bottom-2 -right-2 bg-green-500 border-4 border-white w-8 h-8 rounded-full flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-[16px]" data-icon="check_circle" data-weight="fill">check_circle</span>
+</span>
+</div>
+<div class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-6">
+<div>
+<p class="text-label-md text-outline uppercase mb-1">Información General</p>
+<div class="space-y-3">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary" data-icon="badge">badge</span>
+<p class="text-body-md">RTN: 0801-1990-123456</p>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary" data-icon="call">call</span>
+<p class="text-body-md">+504 2233-4455</p>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary" data-icon="mail">mail</span>
+<p class="text-body-md">contacto@excelencia.hn</p>
+</div>
+</div>
+</div>
+<div>
+<p class="text-label-md text-outline uppercase mb-1">Ubicación Fiscal</p>
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary mt-1" data-icon="location_on">location_on</span>
+<p class="text-body-md leading-relaxed">Edificio Platinum, Nivel 4, Oficina 402, Tegucigalpa, Honduras.</p>
+</div>
+<div class="mt-4 flex gap-2">
+<span class="bg-surface-variant px-2 py-1 rounded text-[10px] font-bold text-on-surface-variant">RUTA 01-TEG</span>
+<span class="bg-surface-variant px-2 py-1 rounded text-[10px] font-bold text-on-surface-variant">MAYORISTA</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Financial Summary & Recent Orders -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Financial KPIs -->
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant shadow-sm">
+<h3 class="font-title-md text-title-md mb-4 flex items-center justify-between">
+                                Crédito &amp; Balance
+                                <span class="material-symbols-outlined text-primary" data-icon="account_balance_wallet">account_balance_wallet</span>
+</h3>
+<div class="space-y-4">
+<div class="p-3 bg-primary-container/10 rounded-lg border border-primary-container/20">
+<p class="text-label-md text-primary font-bold uppercase">Balance Actual</p>
+<p class="text-headline-md font-headline-md text-primary">L. 145,200.50</p>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<p class="text-label-md text-outline">Límite</p>
+<p class="text-body-lg font-bold">L. 500,000.00</p>
+</div>
+<div>
+<p class="text-label-md text-outline">Disponible</p>
+<p class="text-body-lg font-bold text-green-600">L. 354,799.50</p>
+</div>
+</div>
+<div class="w-full bg-surface-variant h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full" style="width: 29%"></div>
+</div>
+<div class="flex items-center justify-between text-body-md">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]" data-icon="schedule">schedule</span>Plazo: 30 Días</span>
+<span class="text-primary font-bold">Excelente Historial</span>
+</div>
+</div>
+</div>
+<!-- Mini Chart or Insight -->
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant shadow-sm relative overflow-hidden group">
+<div class="absolute inset-0 opacity-10 pointer-events-none">
+<img alt="Grafico de ventas" class="w-full h-full object-cover grayscale" data-alt="close-up of a digital stock market chart with blue glowing lines and grid on a dark screen" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBAZDMabbDM-Lwt8Hk9dgObk9jkpazCWbKOMBypxkpGrr8b-uo_cIw8QAysZDHeJUoviLNUDSybwErVUSy9zp32-WAfJbfVGqMEt-MJN5pEHUpNUjwkdoysI2vjzqet_i4KKJKaoJn4vi3YuByyAoXaS2H1O36Oh9o1r9PoPwrL0ccAthNlAMEYXXUWkOkghCsaojTAQzSNiJ1y5UAUjIn9f9bC1ybu3FDYw0ZDT8J4xRtgi4JRFZiq0oPnOEDccxHx28IUZahztO0l"/>
+</div>
+<div class="relative z-10">
+<h3 class="font-title-md text-title-md mb-4">Comportamiento Anual</h3>
+<div class="space-y-6">
+<div>
+<p class="text-display-lg font-display-lg text-on-surface">L. 2.4M</p>
+<p class="text-label-md text-secondary">Ventas totales año 2023</p>
+</div>
+<div class="flex items-center gap-2 text-green-600 font-bold">
+<span class="material-symbols-outlined" data-icon="trending_up">trending_up</span>
+<span>+12.4% vs año anterior</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Accounts Receivable (CxC) Sidebar -->
+<div class="col-span-12 lg:col-span-4 space-y-6">
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm flex flex-col h-full overflow-hidden">
+<div class="p-6 border-b border-outline-variant bg-surface-container-low flex justify-between items-center">
+<h3 class="font-title-md text-title-md">Facturas Pendientes</h3>
+<span class="bg-error-container text-on-error-container px-2 py-1 rounded-full text-[10px] font-bold">4 ATRASADAS</span>
+</div>
+<div class="flex-1 overflow-y-auto max-h-[480px]">
+<div class="divide-y divide-outline-variant">
+<!-- Factura Item -->
+<div class="p-4 hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="flex justify-between items-start mb-2">
+<p class="font-bold text-body-md group-hover:text-primary transition-colors">FAC-001-9283</p>
+<span class="text-error text-label-md font-bold">Vencido - 5d</span>
+</div>
+<div class="flex justify-between items-end">
+<div class="text-label-md text-secondary">
+<p>Emitida: 12 May</p>
+<p>Vence: 12 Jun</p>
+</div>
+<p class="font-bold text-body-lg">L. 45,300.00</p>
+</div>
+</div>
+<!-- Factura Item -->
+<div class="p-4 hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="flex justify-between items-start mb-2">
+<p class="font-bold text-body-md group-hover:text-primary transition-colors">FAC-001-9310</p>
+<span class="text-secondary text-label-md">Pendiente</span>
+</div>
+<div class="flex justify-between items-end">
+<div class="text-label-md text-secondary">
+<p>Emitida: 20 May</p>
+<p>Vence: 20 Jun</p>
+</div>
+<p class="font-bold text-body-lg">L. 12,800.00</p>
+</div>
+</div>
+<!-- Factura Item -->
+<div class="p-4 hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="flex justify-between items-start mb-2">
+<p class="font-bold text-body-md group-hover:text-primary transition-colors">FAC-001-9405</p>
+<span class="text-secondary text-label-md">Pendiente</span>
+</div>
+<div class="flex justify-between items-end">
+<div class="text-label-md text-secondary">
+<p>Emitida: 05 Jun</p>
+<p>Vence: 05 Jul</p>
+</div>
+<p class="font-bold text-body-lg">L. 87,100.50</p>
+</div>
+</div>
+</div>
+</div>
+<div class="p-4 border-t border-outline-variant bg-surface-container-low">
+<a class="w-full flex items-center justify-center gap-2 py-3 bg-secondary-container text-on-secondary-container rounded-lg font-label-lg hover:brightness-95 transition-all" href="#">
+                                Gestionar CxC de Cliente
+                                <span class="material-symbols-outlined text-[18px]" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+<!-- Recent Orders Table Section -->
+<div class="col-span-12">
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm overflow-hidden">
+<div class="px-6 py-4 border-b border-outline-variant flex justify-between items-center">
+<h3 class="font-title-md text-title-md">Historial de Pedidos Recientes</h3>
+<button class="text-primary font-label-md hover:underline">Ver todo el historial</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-surface-container-low text-label-md text-outline uppercase">
+<tr>
+<th class="px-6 py-3">No. Pedido</th>
+<th class="px-6 py-3">Fecha</th>
+<th class="px-6 py-3">Items</th>
+<th class="px-6 py-3">Vendedor</th>
+<th class="px-6 py-3 text-right">Monto</th>
+<th class="px-6 py-3">Estado</th>
+<th class="px-6 py-3">Acciones</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container-lowest/50 transition-colors">
+<td class="px-6 py-4 font-bold text-body-md text-primary">#ORD-56291</td>
+<td class="px-6 py-4 text-body-md">14 Jun, 2024</td>
+<td class="px-6 py-4 text-body-md">12 Productos</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-surface-variant flex items-center justify-center text-[10px] font-bold">MA</div>
+<span class="text-body-md">Mario Aguilar</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right font-bold text-body-md">L. 5,420.00</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 rounded-full text-[11px] font-bold bg-blue-100 text-blue-700">DESPACHADO</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="material-symbols-outlined text-secondary hover:text-primary transition-colors" data-icon="more_vert">more_vert</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest/50 transition-colors">
+<td class="px-6 py-4 font-bold text-body-md text-primary">#ORD-56210</td>
+<td class="px-6 py-4 text-body-md">10 Jun, 2024</td>
+<td class="px-6 py-4 text-body-md">5 Productos</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-surface-variant flex items-center justify-center text-[10px] font-bold">MA</div>
+<span class="text-body-md">Mario Aguilar</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right font-bold text-body-md">L. 2,150.00</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 rounded-full text-[11px] font-bold bg-green-100 text-green-700">ENTREGADO</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="material-symbols-outlined text-secondary hover:text-primary transition-colors" data-icon="more_vert">more_vert</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest/50 transition-colors">
+<td class="px-6 py-4 font-bold text-body-md text-primary">#ORD-56185</td>
+<td class="px-6 py-4 text-body-md">08 Jun, 2024</td>
+<td class="px-6 py-4 text-body-md">28 Productos</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-surface-variant flex items-center justify-center text-[10px] font-bold">LC</div>
+<span class="text-body-md">Lucía Castro</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right font-bold text-body-md">L. 34,900.00</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 rounded-full text-[11px] font-bold bg-green-100 text-green-700">ENTREGADO</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="material-symbols-outlined text-secondary hover:text-primary transition-colors" data-icon="more_vert">more_vert</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Contextual FAB - Suppression Logic: Hidden as we are in Details Screen per instructions -->
+</body></html>

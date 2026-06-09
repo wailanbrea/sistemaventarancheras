@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-variant": "#dde2f1",
+                    "surface-container-high": "#e3e8f6",
+                    "on-surface": "#161c26",
+                    "on-secondary": "#ffffff",
+                    "secondary": "#505e7d",
+                    "tertiary": "#004c5c",
+                    "primary-fixed": "#d4e3ff",
+                    "secondary-fixed": "#d8e2ff",
+                    "inverse-on-surface": "#ecf0ff",
+                    "on-tertiary-fixed-variant": "#004e5f",
+                    "inverse-primary": "#a6c8ff",
+                    "on-tertiary-container": "#95e0f9",
+                    "outline-variant": "#c1c6d3",
+                    "on-secondary-fixed-variant": "#394764",
+                    "primary-container": "#005dac",
+                    "on-primary-container": "#bfd7ff",
+                    "error": "#ba1a1a",
+                    "secondary-fixed-dim": "#b8c6ea",
+                    "background": "#f9f9ff",
+                    "on-secondary-container": "#515f7e",
+                    "tertiary-fixed": "#b3ebff",
+                    "error-container": "#ffdad6",
+                    "on-surface-variant": "#414751",
+                    "outline": "#727783",
+                    "on-background": "#161c26",
+                    "on-tertiary-fixed": "#001f27",
+                    "surface-container-highest": "#dde2f1",
+                    "surface-bright": "#f9f9ff",
+                    "surface": "#f9f9ff",
+                    "on-error-container": "#93000a",
+                    "inverse-surface": "#2b313b",
+                    "surface-container": "#e9eefc",
+                    "secondary-container": "#ccdafe",
+                    "primary-fixed-dim": "#a6c8ff",
+                    "on-primary-fixed-variant": "#004786",
+                    "surface-dim": "#d5dae8",
+                    "on-primary-fixed": "#001c3a",
+                    "surface-tint": "#065fae",
+                    "primary": "#004583",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-low": "#f0f3ff",
+                    "tertiary-container": "#00657b",
+                    "on-primary": "#ffffff",
+                    "tertiary-fixed-dim": "#86d1ea",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-fixed": "#0b1b36",
+                    "on-error": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Inter"],
+                    "label-lg": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "title-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "title-lg": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "label-md": ["Inter"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "0px", "fontWeight": "600"}],
+                    "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.1px", "fontWeight": "500"}],
+                    "display-lg": ["57px", {"lineHeight": "64px", "letterSpacing": "-0.25px", "fontWeight": "400"}],
+                    "title-md": ["16px", {"lineHeight": "24px", "letterSpacing": "0.15px", "fontWeight": "500"}],
+                    "headline-md": ["28px", {"lineHeight": "36px", "letterSpacing": "0px", "fontWeight": "600"}],
+                    "title-lg": ["22px", {"lineHeight": "28px", "letterSpacing": "0px", "fontWeight": "500"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "letterSpacing": "0.5px", "fontWeight": "400"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.5px", "fontWeight": "500"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.25px", "fontWeight": "400"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #f9f9ff;
+        }
+    </style>
+</head>
+<body class="font-body-md text-on-surface">
+<!-- SideNavBar -->
+<aside class="h-screen w-64 border-r fixed left-0 top-0 flex flex-col py-6 bg-white dark:bg-slate-950 border-slate-200 dark:border-slate-800 z-50">
+<div class="px-6 mb-8">
+<h1 class="text-xl font-black text-blue-700 dark:text-blue-400 mb-2">AdminVentas</h1>
+<p class="font-sans text-sm font-medium tracking-tight text-slate-500">Gestión Corporativa</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors duration-200 active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-sans text-sm font-medium tracking-tight">Ventas</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors duration-200 active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined">map</span>
+<span class="font-sans text-sm font-medium tracking-tight">Rutas</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 border-r-4 border-blue-700 dark:border-blue-500 active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-sans text-sm font-medium tracking-tight">Usuarios</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors duration-200 active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-sans text-sm font-medium tracking-tight">Inventario</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors duration-200 active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-sans text-sm font-medium tracking-tight">Configuración</span>
+</a>
+</nav>
+<div class="mt-auto px-4">
+<button class="w-full flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-900 rounded-lg transition-colors duration-200">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-sans text-sm font-medium tracking-tight">Cerrar Sesión</span>
+</button>
+</div>
+</aside>
+<!-- TopNavBar -->
+<header class="w-full h-16 border-b sticky top-0 bg-white/90 dark:bg-slate-950/90 backdrop-blur-sm border-slate-200 dark:border-slate-800 z-40">
+<div class="flex justify-between items-center px-8 w-full ml-64 max-w-[calc(100%-16rem)] h-full">
+<h2 class="text-lg font-bold text-slate-900 dark:text-slate-100">Panel de Administración</h2>
+<div class="flex items-center gap-6">
+<div class="relative hidden lg:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg">search</span>
+<input class="bg-slate-100 border-none rounded-full py-2 pl-10 pr-4 text-sm w-64 focus:ring-2 focus:ring-blue-500" placeholder="Buscar en el sistema..." type="text"/>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-slate-500 hover:text-blue-700 cursor-pointer active:opacity-70">notifications</button>
+<button class="material-symbols-outlined text-slate-500 hover:text-blue-700 cursor-pointer active:opacity-70">help_outline</button>
+<div class="h-8 w-8 rounded-full bg-blue-100 flex items-center justify-center text-blue-700 font-bold border border-blue-200 cursor-pointer active:opacity-70">
+<span class="material-symbols-outlined">account_circle</span>
+</div>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 p-8 min-h-screen">
+<div class="max-w-7xl mx-auto">
+<!-- Header Section with asymmetric layout -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+<div class="space-y-2">
+<h3 class="font-headline-lg text-headline-lg text-on-surface">Gestión de Usuarios</h3>
+<p class="font-body-md text-body-md text-secondary">Administra los accesos y roles de tu equipo de ventas y administración.</p>
+</div>
+<div>
+<button class="flex items-center gap-2 bg-primary text-on-primary px-6 py-4 rounded-xl font-label-lg text-label-lg shadow-sm hover:opacity-90 active:scale-95 transition-all">
+<span class="material-symbols-outlined">person_add</span>
+                        Crear nuevo usuario
+                    </button>
+</div>
+</div>
+<!-- Dashboard Stats Summary (Bento Grid elements) -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+<div class="bg-surface-container-lowest p-card_padding rounded-xl border border-outline-variant/30 shadow-sm flex flex-col gap-2">
+<span class="text-secondary font-label-md text-label-md">Total Usuarios</span>
+<span class="text-on-surface font-headline-md text-headline-md">1,284</span>
+<div class="flex items-center gap-1 text-emerald-600 text-xs font-bold">
+<span class="material-symbols-outlined text-sm">trending_up</span> +12% vs mes anterior
+                    </div>
+</div>
+<div class="bg-surface-container-lowest p-card_padding rounded-xl border border-outline-variant/30 shadow-sm flex flex-col gap-2">
+<span class="text-secondary font-label-md text-label-md">Vendedores Activos</span>
+<span class="text-on-surface font-headline-md text-headline-md">856</span>
+<div class="w-full bg-surface-container rounded-full h-1.5 mt-2">
+<div class="bg-primary h-1.5 rounded-full w-3/4"></div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-card_padding rounded-xl border border-outline-variant/30 shadow-sm flex flex-col gap-2">
+<span class="text-secondary font-label-md text-label-md">Administradores</span>
+<span class="text-on-surface font-headline-md text-headline-md">42</span>
+<span class="text-slate-400 text-xs">Sin cambios recientes</span>
+</div>
+<div class="bg-surface-container-lowest p-card_padding rounded-xl border border-outline-variant/30 shadow-sm flex flex-col gap-2">
+<span class="text-secondary font-label-md text-label-md">Último Acceso (Hoy)</span>
+<span class="text-on-surface font-headline-md text-headline-md">112</span>
+<div class="flex -space-x-2 mt-2">
+<div class="h-6 w-6 rounded-full border-2 border-white bg-blue-400 overflow-hidden">
+<img alt="" data-alt="portrait of a professional male software engineer with glasses and a friendly smile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCP9Tv7W3ArSai6dXJ3n_b0QFl2y8aops7g0_-i1gLrjtOGbZ-6FB597FkJMbakigqPlQluQu5fG7rzGw7i3bG7mgjLyIxjwRU3Y873HxNoAf_0A5hvj37guOvHldFVxrp2VCdypyecFwUg95ssctHMxWt7_ppYLiInoHm0jFENasWa7ixmFUanjx0_Nk8ljQl60FKBd4xFfhbD7thMElo7ePYj0ac61LjL78PAcvUN7TJsu68sM0NuoRBj_BqtQpJ-_Wvlmr2Ke77k"/>
+</div>
+<div class="h-6 w-6 rounded-full border-2 border-white bg-emerald-400 overflow-hidden">
+<img alt="" data-alt="portrait of a smiling woman with curly hair and corporate attire" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDUDrryD9W6MphEgE7NVM41JCYa8nYDwnn5KzPLSeTpkENmXfh0e_R2syjY1J3vr4M7Up69wcJoPLeQmFTB8JaanpIGUetKZbQZo7FTg2WN79MEwBF5Ca0ZviSEMj8fa0vh4shxcCpCJsa1zoMNZtB01JpyKCN_yJ3MGo8CpuyscYyO0rkr7uGPqOaeDxlG64C4He02aw8o-Bq1cBB7JRL3pm5nSrPcL3NtVSXN1kvT15C-5ku0VTp9F1_mw8ONWmz_aFuM9_xPGPFr"/>
+</div>
+<div class="h-6 w-6 rounded-full border-2 border-white bg-slate-400 overflow-hidden">
+<img alt="" data-alt="headshot of a mature businessman in a sharp navy suit" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAb6nG38bGDCwvyqHT4K9a_S4963AAmgYcaaJVHH81v43N1KhEagpuzHI4CMwUao_EU9dNI6xy5McXE5ehIJls2Dr5qKhCaTLNm--MHIBNpXXtyxt1jum42TnHhhfbFimxEfuJRBOJXINOLOICTXjuk94LilgfRORD-5HhbVF5B6NN6mdo_36H9--GJaVvBA9wLlvIvpcb7n66qYOSu2FfE05FJsvJZTgh8kWNNdH5xlm9BO1_ve5_JiBg-4ZURv3LJGv07g6Jk8cRe"/>
+</div>
+<div class="h-6 w-6 rounded-full border-2 border-white bg-primary text-[10px] text-white flex items-center justify-center">+109</div>
+</div>
+</div>
+</div>
+<!-- Filter and Search Bar -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/30 shadow-sm p-4 mb-6 flex flex-col md:flex-row gap-4 items-center justify-between">
+<div class="relative w-full md:w-96">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg py-3 pl-10 pr-4 font-body-md text-body-md focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Buscar por nombre, email o rol..." type="text"/>
+</div>
+<div class="flex items-center gap-3 w-full md:w-auto">
+<button class="flex items-center gap-2 px-4 py-2 border border-outline-variant rounded-lg font-label-lg text-label-lg text-secondary hover:bg-surface-container-low">
+<span class="material-symbols-outlined text-lg">filter_list</span>
+                        Filtros
+                    </button>
+<button class="flex items-center gap-2 px-4 py-2 border border-outline-variant rounded-lg font-label-lg text-label-lg text-secondary hover:bg-surface-container-low">
+<span class="material-symbols-outlined text-lg">download</span>
+                        Exportar
+                    </button>
+</div>
+</div>
+<!-- Users Table Card -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/30 shadow-sm overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant bg-surface-container-low/50">
+<th class="px-6 py-4 font-label-lg text-label-lg text-secondary uppercase tracking-wider">Nombre</th>
+<th class="px-6 py-4 font-label-lg text-label-lg text-secondary uppercase tracking-wider">Email</th>
+<th class="px-6 py-4 font-label-lg text-label-lg text-secondary uppercase tracking-wider">Rol</th>
+<th class="px-6 py-4 font-label-lg text-label-lg text-secondary uppercase tracking-wider">Último Acceso</th>
+<th class="px-6 py-4 font-label-lg text-label-lg text-secondary uppercase tracking-wider">Estado</th>
+<th class="px-6 py-4 font-label-lg text-label-lg text-secondary uppercase tracking-wider text-center">Acciones</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<!-- User Row 1 -->
+<tr class="hover:bg-surface-container-low/30 transition-colors">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 rounded-full bg-secondary-container flex items-center justify-center text-primary-container font-bold overflow-hidden">
+<img alt="" data-alt="professional portrait of a young woman with a calm expression" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA1k2-jmjC_vVR2UVvbUn2FiWBnM2MrLO-0D2ocsvDB5GXsxT3WhyLrGHvStn5lCwOUjUghhNj4AL5kwHU1n7FjTtsVpG68O8cv4TDW7GepdZgRq4o3vcI-Mix_k05QgbHLDCznKSdmOdey_FKpEmT4Xr3SSObq0Ggc33vUEYfjxWUFQVsbDF__rqeByoypps4phPgTPdoOMLiHao85LaCh9CDjJ0iaSJ2l4YeIE8WuYH7NHAJGADAaA3vrH95cWjPtsFqN49xx-CEI"/>
+</div>
+<div>
+<p class="font-title-md text-title-md text-on-surface">Ana Martínez</p>
+<p class="text-label-md text-label-md text-secondary">ID: USR-9042</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 font-body-md text-body-md text-secondary">ana.martinez@adminventas.com</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 rounded-full bg-primary-fixed text-on-primary-fixed-variant text-xs font-bold uppercase tracking-tight">Superadmin</span>
+</td>
+<td class="px-6 py-5 font-body-md text-body-md text-secondary">Hace 12 min</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2 text-emerald-600 font-medium">
+<span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+                                        Activo
+                                    </div>
+</td>
+<td class="px-6 py-5 text-center">
+<button class="material-symbols-outlined text-outline hover:text-primary transition-colors">more_vert</button>
+</td>
+</tr>
+<!-- User Row 2 -->
+<tr class="hover:bg-surface-container-low/30 transition-colors">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 rounded-full bg-secondary-container flex items-center justify-center text-primary-container font-bold overflow-hidden">
+<img alt="" data-alt="close up headshot of a smiling latin male professional" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVmsm-RTTpdwHKOMqEX31Yky_Hx2STf01YdGDokJIRwsMW_tM-TjTIasmZIXAID8KcF_mulpUsUOUYYAsxyOjrXjJ12EKz6BLZeOiQg72cd86f1DgwA94FA1dmd6ck3-t6uerrqLdB-rS0OyJJyaaQd_oFB0SO9zE9HcMDvUmiKTUNY68VWVmPoIlC4NLjk3GmgSkfXkd0M9bwWp_nfwqPrzJkoioLpB6AzkY9vYVG8LqBoyRZuCS0LCeOQvWdEfVNqBG0asjrq20K"/>
+</div>
+<div>
+<p class="font-title-md text-title-md text-on-surface">Carlos Ruiz</p>
+<p class="text-label-md text-label-md text-secondary">ID: USR-2103</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 font-body-md text-body-md text-secondary">c.ruiz@adminventas.com</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 rounded-full bg-surface-container-high text-on-surface-variant text-xs font-bold uppercase tracking-tight">Vendedor</span>
+</td>
+<td class="px-6 py-5 font-body-md text-body-md text-secondary">Ayer, 18:45</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2 text-emerald-600 font-medium">
+<span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+                                        Activo
+                                    </div>
+</td>
+<td class="px-6 py-5 text-center">
+<button class="material-symbols-outlined text-outline hover:text-primary transition-colors">more_vert</button>
+</td>
+</tr>
+<!-- User Row 3 -->
+<tr class="hover:bg-surface-container-low/30 transition-colors">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 rounded-full bg-secondary-container flex items-center justify-center text-primary-container font-bold overflow-hidden">
+<img alt="" data-alt="professional headshot of an older woman with a focused look" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBG6cwDS55YaLoZKXprulab4jLqiq6nbsgFP_mnmHegwAXTJHnK2PZUWn6HJpW6a_59c7w4LtJUdxd0dTZw9hzUKiaIAe0DpAR-MhoyAABV3RPP02uFh-66d6ryEEUzIi0f5ridGtXrW4_YxI7YL8eQrNJ8HY5P3Rkivs_X2bxg7I-YsSeqDm3GWAtxMhOlEA3zryYLYLaVK2JDCjZDXRdIPnP_xP6Tt66dua6TbXHhCxy1YLRedq3FROHPIpNtQfl1LpEzGVayUUgj"/>
+</div>
+<div>
+<p class="font-title-md text-title-md text-on-surface">Elena Soler</p>
+<p class="text-label-md text-label-md text-secondary">ID: USR-8841</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 font-body-md text-body-md text-secondary">e.soler@adminventas.com</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant text-xs font-bold uppercase tracking-tight">Administrador</span>
+</td>
+<td class="px-6 py-5 font-body-md text-body-md text-secondary">3 Oct 2023</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2 text-error font-medium">
+<span class="h-2 w-2 rounded-full bg-error"></span>
+                                        Inactivo
+                                    </div>
+</td>
+<td class="px-6 py-5 text-center">
+<button class="material-symbols-outlined text-outline hover:text-primary transition-colors">more_vert</button>
+</td>
+</tr>
+<!-- User Row 4 -->
+<tr class="hover:bg-surface-container-low/30 transition-colors">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 rounded-full bg-secondary-container flex items-center justify-center text-primary-container font-bold overflow-hidden">
+<img alt="" data-alt="profile photo of a young male creative professional" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJvIoixbsvjLQD84WLu2a0Q7_z0sS-PaoXP4aJ8fMBwi6EcQQ77GVce1D5cHW-NqG1FqcG5iTsIRM3MIht15cYFRgtOv7VzPV4mDJ7_EgNZeIVVAEadVKxu4LZhA2st0ilQfP5YhIASXfZGHh6zO-5SAQgU8Lzv0LLtARVoiKt-9RkGf0GcBovNlcJB9eYpQrQR84hm68Wvj9S7IAa7O812g9ZKPJ5SMFnPh_HW2oSRtsnWQLEt_cJvmrrJn5V8vvvHITF1thK8MqY"/>
+</div>
+<div>
+<p class="font-title-md text-title-md text-on-surface">Juan Delgado</p>
+<p class="text-label-md text-label-md text-secondary">ID: USR-1259</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 font-body-md text-body-md text-secondary">juan.delgado@adminventas.com</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 rounded-full bg-surface-container-high text-on-surface-variant text-xs font-bold uppercase tracking-tight">Vendedor</span>
+</td>
+<td class="px-6 py-5 font-body-md text-body-md text-secondary">Hace 2 horas</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2 text-emerald-600 font-medium">
+<span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+                                        Activo
+                                    </div>
+</td>
+<td class="px-6 py-5 text-center">
+<button class="material-symbols-outlined text-outline hover:text-primary transition-colors">more_vert</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination Footer -->
+<div class="px-6 py-4 bg-surface-container-low/50 flex items-center justify-between border-t border-outline-variant">
+<span class="text-label-md text-label-md text-secondary">Mostrando 1-4 de 1,284 usuarios</span>
+<div class="flex items-center gap-2">
+<button class="p-2 border border-outline-variant rounded-lg hover:bg-white text-secondary disabled:opacity-30" disabled="">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="px-4 py-2 bg-primary text-on-primary rounded-lg font-label-md text-label-md">1</button>
+<button class="px-4 py-2 hover:bg-white text-secondary rounded-lg font-label-md text-label-md">2</button>
+<button class="px-4 py-2 hover:bg-white text-secondary rounded-lg font-label-md text-label-md">3</button>
+<span class="text-secondary">...</span>
+<button class="px-4 py-2 hover:bg-white text-secondary rounded-lg font-label-md text-label-md">321</button>
+<button class="p-2 border border-outline-variant rounded-lg hover:bg-white text-secondary">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Contextual Floating Action Button -->
+<button class="fixed bottom-8 right-8 h-14 w-14 bg-tertiary text-on-tertiary rounded-full shadow-lg flex items-center justify-center hover:scale-105 active:scale-95 transition-all z-50">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add</span>
+</button>
+</body></html>

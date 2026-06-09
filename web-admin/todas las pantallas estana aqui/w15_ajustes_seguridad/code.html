@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "surface-variant": "#dde2f1",
+                "surface-container-high": "#e3e8f6",
+                "on-surface": "#161c26",
+                "on-secondary": "#ffffff",
+                "secondary": "#505e7d",
+                "tertiary": "#004c5c",
+                "primary-fixed": "#d4e3ff",
+                "secondary-fixed": "#d8e2ff",
+                "inverse-on-surface": "#ecf0ff",
+                "on-tertiary-fixed-variant": "#004e5f",
+                "inverse-primary": "#a6c8ff",
+                "on-tertiary-container": "#95e0f9",
+                "outline-variant": "#c1c6d3",
+                "on-secondary-fixed-variant": "#394764",
+                "primary-container": "#005dac",
+                "on-primary-container": "#bfd7ff",
+                "error": "#ba1a1a",
+                "secondary-fixed-dim": "#b8c6ea",
+                "background": "#f9f9ff",
+                "on-secondary-container": "#515f7e",
+                "tertiary-fixed": "#b3ebff",
+                "error-container": "#ffdad6",
+                "on-surface-variant": "#414751",
+                "outline": "#727783",
+                "on-background": "#161c26",
+                "on-tertiary-fixed": "#001f27",
+                "surface-container-highest": "#dde2f1",
+                "surface-bright": "#f9f9ff",
+                "surface": "#f9f9ff",
+                "on-error-container": "#93000a",
+                "inverse-surface": "#2b313b",
+                "surface-container": "#e9eefc",
+                "secondary-container": "#ccdafe",
+                "primary-fixed-dim": "#a6c8ff",
+                "on-primary-fixed-variant": "#004786",
+                "surface-dim": "#d5dae8",
+                "on-primary-fixed": "#001c3a",
+                "surface-tint": "#065fae",
+                "primary": "#004583",
+                "surface-container-lowest": "#ffffff",
+                "surface-container-low": "#f0f3ff",
+                "tertiary-container": "#00657b",
+                "on-primary": "#ffffff",
+                "tertiary-fixed-dim": "#86d1ea",
+                "on-tertiary": "#ffffff",
+                "on-secondary-fixed": "#0b1b36",
+                "on-error": "#ffffff"
+            },
+            "fontFamily": {
+                "headline-lg": ["Inter"],
+                "label-lg": ["Inter"],
+                "display-lg": ["Inter"],
+                "title-md": ["Inter"],
+                "headline-md": ["Inter"],
+                "title-lg": ["Inter"],
+                "body-lg": ["Inter"],
+                "label-md": ["Inter"],
+                "body-md": ["Inter"]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen">
+<!-- SideNavBar -->
+<aside class="h-screen w-64 border-r fixed left-0 top-0 flex flex-col py-6 bg-white border-slate-200 z-50">
+<div class="px-6 mb-8">
+<h1 class="text-xl font-black text-blue-700 mb-1">AdminVentas</h1>
+<p class="text-xs font-medium tracking-tight text-slate-500 uppercase">Gestión Corporativa</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-50 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-sans text-sm font-medium tracking-tight">Ventas</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-50 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="map">map</span>
+<span class="font-sans text-sm font-medium tracking-tight">Rutas</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-50 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-sans text-sm font-medium tracking-tight">Usuarios</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-50 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="font-sans text-sm font-medium tracking-tight">Inventario</span>
+</a>
+<!-- Active Tab: Configuración -->
+<a class="flex items-center gap-3 px-4 py-3 bg-blue-50 text-blue-700 border-r-4 border-blue-700" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-sans text-sm font-medium tracking-tight">Configuración</span>
+</a>
+</nav>
+<div class="mt-auto border-t border-slate-100 pt-4">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-50 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-sans text-sm font-medium tracking-tight">Cerrar Sesión</span>
+</a>
+</div>
+</aside>
+<!-- TopNavBar -->
+<header class="w-full h-16 border-b sticky top-0 bg-white/90 backdrop-blur-sm flex justify-between items-center px-8 ml-64 max-w-[calc(100%-16rem)] z-40 border-slate-200 shadow-sm">
+<div class="flex items-center gap-4">
+<h2 class="text-lg font-bold text-slate-900 font-headline-md">Configuración / Seguridad</h2>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative">
+<input class="bg-surface-container-low border-none rounded-full px-4 py-2 text-sm focus:ring-2 focus:ring-primary w-64" placeholder="Buscar ajuste..." type="text"/>
+<span class="material-symbols-outlined absolute right-3 top-2 text-slate-400 text-sm" data-icon="search">search</span>
+</div>
+<div class="flex items-center gap-4 text-slate-500">
+<span class="material-symbols-outlined cursor-pointer hover:text-blue-600" data-icon="notifications">notifications</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-blue-600" data-icon="help_outline">help_outline</span>
+<div class="flex items-center gap-2 pl-4 border-l border-slate-200">
+<span class="material-symbols-outlined text-3xl text-primary" data-icon="account_circle">account_circle</span>
+<div class="hidden lg:block text-left">
+<p class="text-xs font-bold text-slate-900 leading-none">Admin Usuario</p>
+<p class="text-[10px] text-slate-500">Super Admin</p>
+</div>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 p-8 min-h-[calc(100vh-64px)]">
+<div class="max-w-6xl mx-auto">
+<!-- Page Header Area -->
+<div class="mb-8">
+<h3 class="text-headline-md font-headline-md text-on-background mb-2">Ajustes del Sistema</h3>
+<p class="text-body-md font-body-md text-on-surface-variant">Gestiona la identidad corporativa, los niveles de acceso y la infraestructura crítica.</p>
+</div>
+<!-- Bento Grid Layout for Sections -->
+<div class="grid grid-cols-12 gap-6">
+<!-- Section: Perfil de Empresa (Large Card) -->
+<div class="col-span-12 lg:col-span-8 bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant/30 p-card_padding overflow-hidden">
+<div class="flex items-center justify-between mb-6">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-container" data-icon="business">business</span>
+</div>
+<h4 class="text-title-lg font-title-lg">Perfil de Empresa</h4>
+</div>
+<button class="px-4 py-2 bg-primary text-on-primary rounded-lg text-label-md font-label-md hover:opacity-90 transition-opacity">Actualizar Datos</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="flex flex-col gap-1">
+<label class="text-label-md font-label-md text-outline">Nombre Legal</label>
+<input class="border border-outline-variant rounded-lg p-2 text-body-md bg-surface-bright" type="text" value="Corporativo Soluciones S.A. de C.V."/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="text-label-md font-label-md text-outline">RFC / ID Fiscal</label>
+<input class="border border-outline-variant rounded-lg p-2 text-body-md bg-surface-bright" type="text" value="CSSA123456789"/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="text-label-md font-label-md text-outline">Correo de Contacto</label>
+<input class="border border-outline-variant rounded-lg p-2 text-body-md bg-surface-bright" type="email" value="contacto@corporativo.com"/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="text-label-md font-label-md text-outline">País / Región</label>
+<select class="border border-outline-variant rounded-lg p-2 text-body-md bg-surface-bright">
+<option>México</option>
+<option>España</option>
+<option>Colombia</option>
+</select>
+</div>
+<div class="col-span-1 md:col-span-2 flex flex-col gap-1">
+<label class="text-label-md font-label-md text-outline">Logotipo Corporativo</label>
+<div class="border-2 border-dashed border-outline-variant rounded-xl p-8 flex flex-col items-center justify-center bg-surface-container-low group cursor-pointer hover:bg-surface-container-high transition-colors">
+<img alt="" class="h-16 w-16 mb-2 rounded-lg object-contain shadow-sm" data-alt="clean minimalist corporate logo displayed on a high quality product photography background with soft lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB66IPkTm4iiCfOuln7lz2dfoZ2vKT7GbCBmjxBRypcaZggtsIgUszIyjr-8mJnrzcc6ITvON6YePiNk1qDhLwmfhX92mrNj5cnOPSq-Mb-wgZ1PJrewbIGuyD6xxMOK-4Ez9Om0PG-DKsJ1yblLAlNpDq8WE1UeqEZbKguHpAg4qkwTgNZoKtZxhY5vEH9cGwzaUIZs-vHI4mMfRS1BOfXTjlkCpAXXaahkhkteZPMx7ENwTdTkbs5igcrFW2H3IvlQN_DKuTh8Q9g"/>
+<p class="text-label-md font-label-md text-primary">Haz clic para cambiar el logo</p>
+<p class="text-[10px] text-outline">PNG, JPG hasta 5MB</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Section: Configuración de Firebase (Side Card) -->
+<div class="col-span-12 lg:col-span-4 flex flex-col gap-6">
+<div class="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant/30 p-card_padding">
+<div class="flex items-center gap-3 mb-4">
+<div class="w-10 h-10 rounded-lg bg-orange-100 flex items-center justify-center">
+<span class="material-symbols-outlined text-orange-600" data-icon="terminal">terminal</span>
+</div>
+<h4 class="text-title-md font-title-md">Firebase &amp; Cloud</h4>
+</div>
+<p class="text-label-md font-label-md text-on-surface-variant mb-4">Estado de la infraestructura y servicios de tiempo real.</p>
+<div class="space-y-3">
+<div class="flex items-center justify-between p-3 bg-surface-bright rounded-lg border border-outline-variant/20">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-green-500"></div>
+<span class="text-body-md font-medium">Firestore DB</span>
+</div>
+<span class="text-xs text-green-600 font-bold">ACTIVO</span>
+</div>
+<div class="flex items-center justify-between p-3 bg-surface-bright rounded-lg border border-outline-variant/20">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-green-500"></div>
+<span class="text-body-md font-medium">Authentication</span>
+</div>
+<span class="text-xs text-green-600 font-bold">ACTIVO</span>
+</div>
+</div>
+<button class="w-full mt-6 flex items-center justify-center gap-2 py-3 border border-primary text-primary rounded-lg text-label-md font-label-md hover:bg-primary-fixed/20 transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="sync">sync</span>
+                            Verificar Credenciales
+                        </button>
+</div>
+<!-- Small Metric / Status Card -->
+<div class="bg-primary text-on-primary rounded-xl p-card_padding shadow-lg">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined" data-icon="security" style="font-variation-settings: 'FILL' 1;">security</span>
+<span class="bg-white/20 px-2 py-1 rounded text-[10px] font-bold">NIVEL: ALTO</span>
+</div>
+<h5 class="text-title-md font-bold mb-1">Protección de Datos</h5>
+<p class="text-xs text-white/80 leading-relaxed mb-4">El cifrado de extremo a extremo está activado para todas las transacciones de ventas.</p>
+<div class="h-1 bg-white/20 rounded-full overflow-hidden">
+<div class="h-full bg-white w-[94%]"></div>
+</div>
+</div>
+</div>
+<!-- Section: Roles y Permisos (Claims) -->
+<div class="col-span-12 bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant/30 p-card_padding">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary-container" data-icon="verified_user">verified_user</span>
+</div>
+<div>
+<h4 class="text-title-lg font-title-lg">Roles y Permisos</h4>
+<p class="text-label-md font-label-md text-outline">Gestión avanzada de Custom Claims y accesos.</p>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="flex items-center gap-2 px-4 py-2 border border-outline-variant rounded-lg text-label-md hover:bg-surface-bright transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="filter_list">filter_list</span>
+                                Filtrar
+                            </button>
+<button class="flex items-center gap-2 px-4 py-2 bg-primary text-on-primary rounded-lg text-label-md font-label-md shadow-md">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+                                Nuevo Rol
+                            </button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low">
+<th class="p-4 text-label-md font-label-md text-on-surface-variant border-b border-outline-variant/30">Nombre del Rol</th>
+<th class="p-4 text-label-md font-label-md text-on-surface-variant border-b border-outline-variant/30">ID de Claim</th>
+<th class="p-4 text-label-md font-label-md text-on-surface-variant border-b border-outline-variant/30">Acceso a Inventario</th>
+<th class="p-4 text-label-md font-label-md text-on-surface-variant border-b border-outline-variant/30">Acceso a Ventas</th>
+<th class="p-4 text-label-md font-label-md text-on-surface-variant border-b border-outline-variant/30 text-right">Acciones</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/20">
+<tr class="hover:bg-surface-bright transition-colors">
+<td class="p-4">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-blue-600"></span>
+<span class="text-body-md font-medium">Administrador General</span>
+</div>
+</td>
+<td class="p-4 text-body-md font-mono text-xs">role_admin_full</td>
+<td class="p-4"><span class="bg-green-100 text-green-700 px-2 py-0.5 rounded-full text-[10px] font-bold">TOTAL</span></td>
+<td class="p-4"><span class="bg-green-100 text-green-700 px-2 py-0.5 rounded-full text-[10px] font-bold">TOTAL</span></td>
+<td class="p-4 text-right">
+<button class="text-outline hover:text-primary transition-colors"><span class="material-symbols-outlined" data-icon="edit">edit</span></button>
+</td>
+</tr>
+<tr class="hover:bg-surface-bright transition-colors">
+<td class="p-4">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-amber-500"></span>
+<span class="text-body-md font-medium">Gerente de Ventas</span>
+</div>
+</td>
+<td class="p-4 text-body-md font-mono text-xs">role_sales_manager</td>
+<td class="p-4"><span class="bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full text-[10px] font-bold">LECTURA</span></td>
+<td class="p-4"><span class="bg-green-100 text-green-700 px-2 py-0.5 rounded-full text-[10px] font-bold">TOTAL</span></td>
+<td class="p-4 text-right">
+<button class="text-outline hover:text-primary transition-colors"><span class="material-symbols-outlined" data-icon="edit">edit</span></button>
+</td>
+</tr>
+<tr class="hover:bg-surface-bright transition-colors">
+<td class="p-4">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-slate-400"></span>
+<span class="text-body-md font-medium">Operador de Almacén</span>
+</div>
+</td>
+<td class="p-4 text-body-md font-mono text-xs">role_warehouse_op</td>
+<td class="p-4"><span class="bg-green-100 text-green-700 px-2 py-0.5 rounded-full text-[10px] font-bold">TOTAL</span></td>
+<td class="p-4"><span class="bg-slate-100 text-slate-400 px-2 py-0.5 rounded-full text-[10px] font-bold">NINGUNO</span></td>
+<td class="p-4 text-right">
+<button class="text-outline hover:text-primary transition-colors"><span class="material-symbols-outlined" data-icon="edit">edit</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Section: Logs de Seguridad (Audit Trail) -->
+<div class="col-span-12 bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant/30 p-card_padding">
+<div class="flex items-center justify-between mb-6">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-error-container flex items-center justify-center">
+<span class="material-symbols-outlined text-error" data-icon="history">history</span>
+</div>
+<h4 class="text-title-lg font-title-lg">Logs de Seguridad</h4>
+</div>
+<a class="text-primary text-label-md font-label-md hover:underline" href="#">Ver Reporte Completo</a>
+</div>
+<div class="space-y-4">
+<div class="flex items-start gap-4 p-3 hover:bg-surface-bright rounded-lg transition-colors border-l-4 border-transparent hover:border-primary">
+<span class="material-symbols-outlined text-slate-400 mt-1" data-icon="login">login</span>
+<div class="flex-1">
+<p class="text-body-md text-on-surface">Inicio de sesión exitoso - <span class="font-bold">Admin Usuario</span></p>
+<p class="text-[10px] text-outline uppercase tracking-wider">12:45 PM · IP: 189.210.45.12 · Navegador: Chrome Mac</p>
+</div>
+<span class="text-[10px] bg-surface-container text-on-surface-variant px-2 py-1 rounded">Hoy</span>
+</div>
+<div class="flex items-start gap-4 p-3 hover:bg-surface-bright rounded-lg transition-colors border-l-4 border-transparent hover:border-error">
+<span class="material-symbols-outlined text-error mt-1" data-icon="warning">warning</span>
+<div class="flex-1">
+<p class="text-body-md text-on-surface">Intento fallido de cambio de permisos - <span class="font-bold">ID: 9823</span></p>
+<p class="text-[10px] text-outline uppercase tracking-wider">10:12 AM · IP: 45.12.89.210 · Origen desconocido</p>
+</div>
+<span class="text-[10px] bg-surface-container text-on-surface-variant px-2 py-1 rounded">Hoy</span>
+</div>
+<div class="flex items-start gap-4 p-3 hover:bg-surface-bright rounded-lg transition-colors border-l-4 border-transparent hover:border-primary">
+<span class="material-symbols-outlined text-slate-400 mt-1" data-icon="security_update">security_update</span>
+<div class="flex-1">
+<p class="text-body-md text-on-surface">Actualización de API Keys - <span class="font-bold">Sistema</span></p>
+<p class="text-[10px] text-outline uppercase tracking-wider">Ayer 11:30 PM · Evento automático programado</p>
+</div>
+<span class="text-[10px] bg-surface-container text-on-surface-variant px-2 py-1 rounded">Ayer</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Contextual FAB (Only for specific actions on settings page) -->
+<button class="fixed bottom-8 right-8 w-14 h-14 bg-primary text-on-primary rounded-2xl shadow-xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all z-50">
+<span class="material-symbols-outlined" data-icon="save" data-weight="fill">save</span>
+</button>
+</body></html>
